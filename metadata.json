@@ -1,0 +1,6 @@
+{
+  "name": "KisanLink",
+  "description": "Pakistan's smart agriculture marketplace prototype connecting farmers directly with commercial buyers, featuring PKR crop workflows, offers, dashboard, transport calculator, and bilingual English/Urdu AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

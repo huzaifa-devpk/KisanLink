@@ -1,0 +1,3961 @@
+<!-- START OF FILE: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanLink — Pakistan's Smart Agriculture Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#102B22',
+            emeraldRich: '#176B45',
+            limeElectric: '#C5F36A',
+            cream: '#F5F1E6',
+            sage: '#A8B8A5',
+            sageSoft: '#E7ECE3',
+            charcoal: '#18231E'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+            urdu: ['Noto Sans Arabic', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(16, 43, 34, 0.12)',
+            elevated: '0 20px 50px -18px rgba(16, 43, 34, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F5F1E6;
+      color: #18231E;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EAE5D8; }
+    ::-webkit-scrollbar-thumb { background: #A8B8A5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #176B45; }
+  </style>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="min-h-screen bg-cream text-charcoal selection:bg-limeElectric selection:text-forest">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    /* ============================================================
+       ICON SYSTEM (Crisp SVG Icons — Zero Emojis)
+    ============================================================ */
+    const Icon = ({ name, className = 'w-5 h-5', strokeWidth = 1.75 }) => {
+      const props = {
+        className,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      };
+      switch (name) {
+        case 'sprout':
+          return (
+            <svg {...props}>
+              <path d="M7 20h10" />
+              <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+            </svg>
+          );
+        case 'market':
+          return (
+            <svg {...props}>
+              <path d="M3 9l1.5-5h15L21 9" />
+              <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+              <path d="M5 12v8h14v-8" />
+              <path d="M9 20v-5h6v5" />
+            </svg>
+          );
+        case 'dashboard':
+          return (
+            <svg {...props}>
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+          );
+        case 'plus':
+          return (
+            <svg {...props}>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v8M8 12h8" />
+            </svg>
+          );
+        case 'buyer':
+          return (
+            <svg {...props}>
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          );
+        case 'calculator':
+          return (
+            <svg {...props}>
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <path d="M8 6h8" />
+              <path d="M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2" />
+            </svg>
+          );
+        case 'sparkles':
+          return (
+            <svg {...props}>
+              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+              <path d="M5 18l.8 1.8L7.5 20.5l-1.7.7L5 23l-.8-1.8-1.7-.7 1.7-.7L5 18z" />
+              <path d="M19 15l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7.7-1.5z" />
+            </svg>
+          );
+        case 'search':
+          return (
+            <svg {...props}>
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+          );
+        case 'mapPin':
+          return (
+            <svg {...props}>
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          );
+        case 'calendar':
+          return (
+            <svg {...props}>
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          );
+        case 'heart':
+          return (
+            <svg {...props}>
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          );
+        case 'heartFill':
+          return (
+            <svg {...props} fill="currentColor">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          );
+        case 'arrowRight':
+          return (
+            <svg {...props}>
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          );
+        case 'check':
+          return (
+            <svg {...props}>
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          );
+        case 'x':
+          return (
+            <svg {...props}>
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          );
+        case 'truck':
+          return (
+            <svg {...props}>
+              <rect x="1" y="3" width="15" height="13" rx="1" />
+              <path d="M16 8h4l3 3v5h-7V8z" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          );
+        case 'shield':
+          return (
+            <svg {...props}>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          );
+        case 'user':
+          return (
+            <svg {...props}>
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          );
+        case 'edit':
+          return (
+            <svg {...props}>
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+          );
+        case 'trash':
+          return (
+            <svg {...props}>
+              <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+          );
+        case 'upload':
+          return (
+            <svg {...props}>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          );
+        case 'menu':
+          return (
+            <svg {...props}>
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </svg>
+          );
+        case 'trendUp':
+          return (
+            <svg {...props}>
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          );
+        case 'info':
+          return (
+            <svg {...props}>
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          );
+        case 'send':
+          return (
+            <svg {...props}>
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          );
+        case 'key':
+          return (
+            <svg {...props}>
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+            </svg>
+          );
+        case 'refresh':
+          return (
+            <svg {...props}>
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+          );
+        default:
+          return null;
+      }
+    };
+
+    /* ============================================================
+       PHOTOGRAPHY + GRACEFUL SVG FALLBACK
+    ============================================================ */
+    const HERO_IMAGE = 'https://images.unsplash.com/photo-1781418958606-a55cc2507014?auto=format&fit=crop&w=1800&q=80';
+
+    const CROP_GALLERY_PRESETS = {
+      Wheat: 'https://images.unsplash.com/photo-1783267658642-8e2fd966b874?auto=format&fit=crop&w=1200&q=80',
+      Rice: 'https://images.unsplash.com/photo-1698406283879-232b17e54a8d?auto=format&fit=crop&w=1200&q=80',
+      Cotton: 'https://images.unsplash.com/photo-1656530943970-a9b898f40edb?auto=format&fit=crop&w=1200&q=80',
+      Maize: 'https://images.unsplash.com/photo-1573605954553-a39394846cfc?auto=format&fit=crop&w=1200&q=80',
+      Sugarcane: 'https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?auto=format&fit=crop&w=1200&q=80',
+      Vegetables: 'https://images.unsplash.com/photo-1718128304720-542a6eee6705?auto=format&fit=crop&w=1200&q=80',
+      Fruits: 'https://images.unsplash.com/photo-1759162339512-c2e0f23d4dff?auto=format&fit=crop&w=1200&q=80'
+    };
+
+    const generateFallbackSvg = (label = 'KisanLink Crop') => {
+      const safeLabel = String(label).replace(/[<>&"']/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#102B22"/>
+            <stop offset="100%" stop-color="#176B45"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <circle cx="680" cy="110" r="140" fill="#C5F36A" fill-opacity="0.12"/>
+        <circle cx="140" cy="400" r="180" fill="#C5F36A" fill-opacity="0.08"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#C5F36A" font-family="sans-serif" font-size="28" font-weight="700">${safeLabel}</text>
+        <text x="50%" y="57%" dominant-baseline="middle" text-anchor="middle" fill="#F5F1E6" fill-opacity="0.75" font-family="sans-serif" font-size="16">KisanLink Sample Agricultural Media</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    };
+
+    const SmartImage = ({ src, alt, fallbackLabel, className = '' }) => {
+      const [imgSrc, setImgSrc] = useState(src || generateFallbackSvg(fallbackLabel || alt));
+      useEffect(() => {
+        setImgSrc(src || generateFallbackSvg(fallbackLabel || alt));
+      }, [src, fallbackLabel, alt]);
+      return (
+        <img
+          src={imgSrc}
+          alt={alt}
+          className={className}
+          loading="lazy"
+          onError={() => {
+            if (!imgSrc.startsWith('data:image/svg')) {
+              setImgSrc(generateFallbackSvg(fallbackLabel || alt));
+            }
+          }}
+        />
+      );
+    };
+
+    /* ============================================================
+       CONSTANTS & DEMO DATA (Clearly Labeled Fictional Sample Data)
+    ============================================================ */
+    const CATEGORIES = ['Wheat', 'Rice', 'Cotton', 'Maize', 'Sugarcane', 'Vegetables', 'Fruits'];
+    const CITIES = ['Lahore', 'Multan', 'Faisalabad', 'Bahawalpur', 'Sahiwal', 'Rawalpindi'];
+    const GRADES = ['Export Grade', 'Grade A+', 'Grade A', 'Standard FAQ'];
+
+    const INITIAL_FARMERS = [
+      {
+        id: 'f1',
+        name: 'Chaudhry Tariq Mahmood',
+        city: 'Multan',
+        tehsil: 'Shujabad Tehsil, Multan',
+        farmName: 'Tariq Agro & Orchards (Demo Farm)',
+        acreage: '48 Acres',
+        irrigation: 'Canal + Solar Drip Tube Well',
+        experience: '19 Years',
+        primaryCrops: ['Cotton', 'Fruits', 'Wheat'],
+        avatar: 'https://images.unsplash.com/photo-1673538064388-21d1aaaf6594?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile representing a progressive South Punjab grower specializing in clean-picked lint cotton, export-grade Sindhri & Chaunsa mangoes, and certified wheat seed lots.',
+        completedSalesBase: 14,
+        previousSales: [
+          { id: 'ps1', crop: 'Chaunsa Mango (Export Crate)', quantity: '6,500 kg', buyer: 'Lahore Cold Chain Traders (Demo)', totalPkr: 1430000, date: '2026-07-18' },
+          { id: 'ps2', crop: 'Akbar-19 Milling Wheat', quantity: '18 tonnes', buyer: 'Multan Flour Mills (Demo)', totalPkr: 1890000, date: '2026-05-11' }
+        ]
+      },
+      {
+        id: 'f2',
+        name: 'Haji Muhammad Akram',
+        city: 'Lahore',
+        tehsil: 'Raiwind Road Belt, Lahore',
+        farmName: 'Ravi Basin Rice Collective (Demo Farm)',
+        acreage: '62 Acres',
+        irrigation: 'Canal Command + Laser Leveling',
+        experience: '24 Years',
+        primaryCrops: ['Rice', 'Wheat', 'Vegetables'],
+        avatar: 'https://images.unsplash.com/photo-1740477138822-906f6b845579?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile representing an aromatic paddy producer in central Punjab focusing on Super Kernel Basmati 515 with controlled moisture drying.',
+        completedSalesBase: 19,
+        previousSales: [
+          { id: 'ps3', crop: 'Super Kernel Basmati Paddy', quantity: '22 tonnes', buyer: 'Gujranwala Rice Husking (Demo)', totalPkr: 3630000, date: '2026-10-28' },
+          { id: 'ps4', crop: 'Fresh Red Potatoes', quantity: '12,000 kg', buyer: 'Badami Bagh Wholesale (Demo)', totalPkr: 780000, date: '2026-03-14' }
+        ]
+      },
+      {
+        id: 'f3',
+        name: 'Sardar Bilal Ahmed Khan',
+        city: 'Sahiwal',
+        tehsil: 'Chichawatni Belt, Sahiwal',
+        farmName: 'Sahiwal Green Maize & Cane (Demo Farm)',
+        acreage: '35 Acres',
+        irrigation: 'Lower Bari Doab Canal',
+        experience: '12 Years',
+        primaryCrops: ['Maize', 'Sugarcane', 'Wheat'],
+        avatar: 'https://images.unsplash.com/photo-1743585497049-7f7cd13daf78?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile highlighting high-yield hybrid yellow maize for feed mills and clean-stripped sugarcane lots in the Sahiwal corridor.',
+        completedSalesBase: 11,
+        previousSales: [
+          { id: 'ps5', crop: 'Spring Hybrid Yellow Maize', quantity: '15 tonnes', buyer: 'Faisalabad Feed Concentrates (Demo)', totalPkr: 1320000, date: '2026-06-22' }
+        ]
+      },
+      {
+        id: 'f4',
+        name: 'Malik Farhan Rasheed',
+        city: 'Faisalabad',
+        tehsil: 'Jaranwala Corridor, Faisalabad',
+        farmName: 'Chenab Produce Farms (Demo Farm)',
+        acreage: '28 Acres',
+        irrigation: 'Gogera Branch Canal + Tunnel Farming',
+        experience: '10 Years',
+        primaryCrops: ['Sugarcane', 'Vegetables', 'Cotton'],
+        avatar: 'https://images.unsplash.com/photo-1709535080385-d3cea2865c1a?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile for off-season tunnel vegetables and high-sucrose sugarcane cultivated for textile-belt and food processing buyers.',
+        completedSalesBase: 9,
+        previousSales: [
+          { id: 'ps6', crop: 'Tunnel Tomatoes & Bell Peppers', quantity: '4,800 kg', buyer: 'Metro Fresh Sourcing (Demo)', totalPkr: 624000, date: '2026-04-09' }
+        ]
+      },
+      {
+        id: 'f5',
+        name: 'Rana Sajid Hussain',
+        city: 'Bahawalpur',
+        tehsil: 'Yazman Tehsil, Bahawalpur',
+        farmName: 'Cholistan Edge Cotton & Wheat (Demo Farm)',
+        acreage: '54 Acres',
+        irrigation: 'Bahawal Canal + High-Efficiency Sprinklers',
+        experience: '16 Years',
+        primaryCrops: ['Cotton', 'Wheat'],
+        avatar: 'https://images.unsplash.com/photo-1673538064388-21d1aaaf6594?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile showcasing low-trash BT cotton pickings and dry-climate hard wheat from southern Punjab.',
+        completedSalesBase: 15,
+        previousSales: [
+          { id: 'ps7', crop: 'Seed Cotton (Phutti) Lot', quantity: '10 tonnes', buyer: 'Bahawalpur Ginning Co. (Demo)', totalPkr: 2150000, date: '2026-10-05' }
+        ]
+      },
+      {
+        id: 'f6',
+        name: 'Chaudhry Asadullah',
+        city: 'Rawalpindi',
+        tehsil: 'Chakri Road, Rawalpindi',
+        farmName: 'Potohar Valley Orchards & Produce (Demo Farm)',
+        acreage: '22 Acres',
+        irrigation: 'Rainwater Harvesting + Drip Irrigation',
+        experience: '14 Years',
+        primaryCrops: ['Vegetables', 'Fruits', 'Wheat'],
+        avatar: 'https://images.unsplash.com/photo-1740477138822-906f6b845579?auto=format&fit=crop&w=600&q=80',
+        bio: 'Fictional demonstration profile supplying fresh seasonal vegetables and highland orchard produce directly to twin-cities wholesale and retail buyers.',
+        completedSalesBase: 8,
+        previousSales: [
+          { id: 'ps8', crop: 'Fresh Mixed Root Vegetables', quantity: '3,200 kg', buyer: 'Islamabad Fresh Mart (Demo)', totalPkr: 352000, date: '2026-11-12' }
+        ]
+      }
+    ];
+
+    const INITIAL_CROPS = [
+      {
+        id: 'c1',
+        name: 'Super Kernel Basmati 515 (Aged Paddy)',
+        category: 'Rice',
+        farmerId: 'f2',
+        city: 'Lahore',
+        quantity: 18,
+        unit: 'tonnes',
+        pricePerUnit: 172000,
+        harvestDate: '2026-11-10',
+        quality: 'Export Grade',
+        image: 'https://images.unsplash.com/photo-1698406283879-232b17e54a8d?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Extra-long grain Super Kernel Basmati harvested in the Ravi river belt. Sun-cured and cleaned with 12.5% moisture content, packed in 50kg breathable PP bags ready for milling or export grading.'
+      },
+      {
+        id: 'c2',
+        name: 'Dilkhush / Akbar-19 Milling Wheat',
+        category: 'Wheat',
+        farmerId: 'f1',
+        city: 'Multan',
+        quantity: 25,
+        unit: 'tonnes',
+        pricePerUnit: 105000,
+        harvestDate: '2026-05-04',
+        quality: 'Grade A+',
+        image: 'https://images.unsplash.com/photo-1783267658642-8e2fd966b874?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Clean golden milling wheat stored in dry hermetic grain silos. Uniform kernel size, under 11% moisture, zero insect damage, suitable for commercial flour mills and bulk grain buyers.'
+      },
+      {
+        id: 'c3',
+        name: 'Clean-Picked White Phutti (BT Cotton)',
+        category: 'Cotton',
+        farmerId: 'f5',
+        city: 'Bahawalpur',
+        quantity: 12,
+        unit: 'tonnes',
+        pricePerUnit: 218000,
+        harvestDate: '2026-11-22',
+        quality: 'Grade A+',
+        image: 'https://images.unsplash.com/photo-1656530943970-a9b898f40edb?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Second-picking dry seed cotton with minimal leaf trash and bright staple fiber. Harvested after morning dew evaporation to preserve staple strength for ginning factories.'
+      },
+      {
+        id: 'c4',
+        name: 'Autumn Hybrid Yellow Maize (Feed Grade)',
+        category: 'Maize',
+        farmerId: 'f3',
+        city: 'Sahiwal',
+        quantity: 14,
+        unit: 'tonnes',
+        pricePerUnit: 88000,
+        harvestDate: '2026-12-02',
+        quality: 'Grade A',
+        image: 'https://images.unsplash.com/photo-1573605954553-a39394846cfc?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Mechanically shelled yellow corn dried down to 13% moisture. Ideal for poultry feed mills and silage/starch processors across central Punjab.'
+      },
+      {
+        id: 'c5',
+        name: 'CPF-250 High-Sucrose Sugarcane',
+        category: 'Sugarcane',
+        farmerId: 'f4',
+        city: 'Faisalabad',
+        quantity: 40,
+        unit: 'tonnes',
+        pricePerUnit: 11250,
+        harvestDate: '2026-12-14',
+        quality: 'Grade A',
+        image: 'https://images.unsplash.com/photo-1775619427924-16ff07cf2f2e?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Freshly cut, clean-topped sugarcane stalks with high brix content. Ready for direct trolley dispatch to sugar mills or commercial gur producers.'
+      },
+      {
+        id: 'c6',
+        name: 'Farm-Fresh Seasonal Mixed Vegetables Crate Lot',
+        category: 'Vegetables',
+        farmerId: 'f6',
+        city: 'Rawalpindi',
+        quantity: 3500,
+        unit: 'kg',
+        pricePerUnit: 115,
+        harvestDate: '2026-12-23',
+        quality: 'Grade A+',
+        image: 'https://images.unsplash.com/photo-1718128304720-542a6eee6705?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Morning-harvested red carrots, potatoes, and cauliflower washed and graded in ventilated crates for retail chains and Islamabad/Rawalpindi mandi buyers.'
+      },
+      {
+        id: 'c7',
+        name: 'Multani Chaunsa Orchard Reserve (Pre-Graded)',
+        category: 'Fruits',
+        farmerId: 'f1',
+        city: 'Multan',
+        quantity: 4200,
+        unit: 'kg',
+        pricePerUnit: 245,
+        harvestDate: '2026-07-28',
+        quality: 'Export Grade',
+        image: 'https://images.unsplash.com/photo-1759162339512-c2e0f23d4dff?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Hand-picked export-quality Multani mangoes from mature orchard blocks, de-sapped and packed in 5kg cushioned export cartons.'
+      },
+      {
+        id: 'c8',
+        name: 'Potohar Hard Amber Wheat (Bulk Lot)',
+        category: 'Wheat',
+        farmerId: 'f6',
+        city: 'Rawalpindi',
+        quantity: 9500,
+        unit: 'kg',
+        pricePerUnit: 108,
+        harvestDate: '2026-05-19',
+        quality: 'Standard FAQ',
+        image: 'https://images.unsplash.com/photo-1787606537845-511d8d30c6f0?auto=format&fit=crop&w=1200&q=80',
+        description: 'Sample demo lot: Rain-fed Potohar valley hard wheat with rich gluten profile. Stored in elevated ventilated bags with clear weight logs.'
+      }
+    ];
+
+    const INITIAL_OFFERS = [
+      {
+        id: 'o1',
+        cropId: 'c2',
+        farmerId: 'f1',
+        buyerName: 'Hamza Alvi',
+        buyerCompany: 'Crescent Flour & Grain (Demo Buyer)',
+        buyerCity: 'Lahore',
+        quantity: 12,
+        unit: 'tonnes',
+        offeredPricePerUnit: 103500,
+        status: 'pending',
+        notes: 'Can arrange own 10-wheeler pickup from Multan warehouse within 48 hours.',
+        createdAt: '2026-12-24'
+      },
+      {
+        id: 'o2',
+        cropId: 'c7',
+        farmerId: 'f1',
+        buyerName: 'Zainab Qureshi',
+        buyerCompany: 'Indus Fresh Exports (Demo Buyer)',
+        buyerCity: 'Lahore',
+        quantity: 2000,
+        unit: 'kg',
+        offeredPricePerUnit: 245,
+        status: 'accepted',
+        notes: 'Agreed at asking rate for Grade A+ export cartons.',
+        createdAt: '2026-12-20'
+      },
+      {
+        id: 'o3',
+        cropId: 'c1',
+        farmerId: 'f2',
+        buyerName: 'Usman Dar',
+        buyerCompany: 'Sialkot Agro Mills (Demo Buyer)',
+        buyerCity: 'Lahore',
+        quantity: 10,
+        unit: 'tonnes',
+        offeredPricePerUnit: 165000,
+        status: 'pending',
+        notes: 'Requesting moisture meter verification upon loading.',
+        createdAt: '2026-12-25'
+      },
+      {
+        id: 'o4',
+        cropId: 'c4',
+        farmerId: 'f3',
+        buyerName: 'Hamza Alvi',
+        buyerCompany: 'Crescent Flour & Grain (Demo Buyer)',
+        buyerCity: 'Faisalabad',
+        quantity: 6,
+        unit: 'tonnes',
+        offeredPricePerUnit: 82000,
+        status: 'rejected',
+        notes: 'Offer below minimum reserve rate for 13% dried maize.',
+        createdAt: '2026-12-19'
+      }
+    ];
+
+    const DEMO_MONTHLY_SALES = [
+      { month: 'Jul', valuePkr: 1450000, tonnes: 14 },
+      { month: 'Aug', valuePkr: 1820000, tonnes: 18 },
+      { month: 'Sep', valuePkr: 1390000, tonnes: 15 },
+      { month: 'Oct', valuePkr: 2480000, tonnes: 26 },
+      { month: 'Nov', valuePkr: 2940000, tonnes: 31 },
+      { month: 'Dec', valuePkr: 3320000, tonnes: 34 }
+    ];
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    const formatPKR = (amount) => {
+      const num = Math.round(Number(amount) || 0);
+      return `PKR ${num.toLocaleString('en-PK')}`;
+    };
+
+    const getPerKgPrice = (pricePerUnit, unit) => {
+      const p = Number(pricePerUnit) || 0;
+      return unit === 'tonnes' ? p / 1000 : p;
+    };
+
+    const getTotalKg = (quantity, unit) => {
+      const q = Number(quantity) || 0;
+      return unit === 'tonnes' ? q * 1000 : q;
+    };
+
+    const loadStorage = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        const parsed = JSON.parse(raw);
+        if (parsed === null || parsed === undefined) return fallback;
+        if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+        if (typeof fallback === 'string' && typeof parsed !== 'string') return fallback;
+        return parsed;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const saveStorage = (key, value) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('Storage quota warning:', err);
+      }
+    };
+
+    const compressImageFile = (file) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+    /* ============================================================
+       ANIMATED COUNTER
+    ============================================================ */
+    const AnimatedStat = ({ target, suffix = '' }) => {
+      const [val, setVal] = useState(0);
+      useEffect(() => {
+        let start = 0;
+        const duration = 900;
+        const startTime = performance.now();
+        let raf;
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setVal(Math.round(start + (target - start) * eased));
+          if (progress < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+      }, [target]);
+      return <span className="tabular-nums">{val.toLocaleString('en-PK')}{suffix}</span>;
+    };
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    const ToastBanner = ({ toast, onDismiss }) => {
+      if (!toast) return null;
+      const isError = toast.type === 'error';
+      return (
+        <div className="fixed bottom-5 right-5 z-50 max-w-md animate-fade-up">
+          <div className={`flex items-start gap-3 px-4 py-3.5 rounded-2xl shadow-elevated border ${
+            isError
+              ? 'bg-red-950 text-cream border-red-700'
+              : 'bg-forest text-cream border-emeraldRich'
+          }`}>
+            <div className={`mt-0.5 p-1 rounded-full ${isError ? 'bg-red-500/20 text-red-300' : 'bg-limeElectric/20 text-limeElectric'}`}>
+              <Icon name={isError ? 'info' : 'check'} className="w-4 h-4" />
+            </div>
+            <div className="flex-1 text-sm">
+              <p className="font-semibold">{toast.title}</p>
+              {toast.message && <p className="text-sage text-xs mt-0.5">{toast.message}</p>}
+            </div>
+            <button onClick={onDismiss} className="text-sage hover:text-cream p-1" aria-label="Close notification">
+              <Icon name="x" className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      );
+    };
+
+    /* ============================================================
+       AI ASSISTANT KNOWLEDGE & GEMINI INTEGRATION
+    ============================================================ */
+    const AI_SYSTEM_GUARDRAILS = `You are KisanLink AI, an educational agricultural marketplace assistant for Pakistani farmers and crop buyers.
+STRICT RULES:
+1. NEVER invent, estimate, or state live mandi/market prices, today's grain rates, or price forecasts. If asked about live market prices, clearly state you do not have access to live mandi rates and advise checking local market committees or asking buyers on the marketplace.
+2. NEVER guarantee crop disease diagnoses or prescribe chemical dosages as a confirmed diagnosis. Always recommend consulting a certified local Agriculture Extension officer or soil/plant pathology lab.
+3. NEVER present unverified agricultural advice as absolute fact; frame general best practices clearly as educational guidance.
+4. Keep answers practical, clear, structured, and helpful for: writing professional crop descriptions, explaining Pakistani agricultural marketplace terms (Maund/40kg, FAQ, moisture %, grading), organizing crop listings, and general post-harvest storage practices.
+5. Respond in the requested language (English or Urdu).`;
+
+    const buildFallbackAiReply = (query, lang) => {
+      const q = query.toLowerCase();
+      if (lang === 'ur') {
+        if (q.includes('تفصیل') || q.includes('description') || q.includes('لکھنے')) {
+          return `[نمونہ ڈیمو جواب — آف لائن موڈ]
+
+اپنی فصل کی پیشہ ورانہ تفصیل (Listing Description) اس ڈھانچے کے مطابق لکھیں:
+1. فصل اور قسم: مثلاً سپر کرنل باسمتی یا اکبر-19 گندم۔
+2. معیار اور نمی: صاف دانہ، کچرے سے پاک، اور مناسب خشک حالت۔
+3. پیکجنگ اور وزن: 50 کلوگرام پی پی بوری یا کریٹ میں دستیاب مقدار۔
+4. مقام اور ترسیل: ضلع/تحصیل کا نام اور لوڈنگ کی دستیابی۔
+
+نوٹ: یہ ایک تعلیمی نمونہ ہے؛ براہِ کرم اپنی اصل فصل کی حالت کے مطابق تفصیل درج کریں۔`;
+        }
+        if (q.includes('اصطلاحات') || q.includes('من') || q.includes('maund') || q.includes('گریڈ')) {
+          return `[نمونہ ڈیمو جواب — آف لائن موڈ]
+
+پاکستانی زرعی منڈی کی عام اصطلاحات کی وضاحت:
+• من (Maund): روایتی وزن کی اکائی جو عام طور پر 40 کلوگرام کے برابر ہوتی ہے (1 میٹرک ٹن = 1,000 کلوگرام = 25 من)۔
+• گریڈ A / Export Grade: یکساں سائز، صاف دانہ اور کم کچرے والی اعلیٰ معیار کی فصل۔
+• F.A.Q. (Fair Average Quality): قابلِ قبول تجارتی معیار جو بڑے نقصان یا خراب دانے سے پاک ہو۔
+• بلٹی / کرایہ: کھیت یا منڈی سے خریدار کے گودام یا مل تک مال پہنچانے کا ٹرانسپورٹ کرایہ۔`;
+        }
+        if (q.includes('فہرست') || q.includes('منظم') || q.includes('چیک لسٹ') || q.includes('listing')) {
+          return `[نمونہ ڈیمو جواب — آف لائن موڈ]
+
+کسان لنک پر معیاری فصل لسٹنگ منظم کرنے کی چیک لسٹ:
+1. درست وزن اور اکائی (kg یا tonnes) واضح لکھیں۔
+2. کٹائی کی اصل تاریخ اور ضلع/شہر منتخب کریں تاکہ خریدار کرایہ کا اندازہ لگا سکیں۔
+3. صفائی اور درجہ بندی کے مطابق دیانتداری سے گریڈ منتخب کریں۔
+4. دن کی روشنی میں فصل کی صاف تصویر اپلوڈ کریں۔`;
+        }
+        if (q.includes('ذخیرہ') || q.includes('storage') || q.includes('نمی')) {
+          return `[نمونہ ڈیمو جواب — آف لائن موڈ]
+
+فصل کی کٹائی کے بعد محفوظ ذخیرہ اندوزی (Post-Harvest Storage) کے بنیادی اصول:
+• نمی کو کم رکھیں: اناج کو خشک اور صاف حالت میں محفوظ کریں تاکہ پھپھوندی نہ لگے۔
+• زمین سے اونچائی: بوریوں کو براہِ راست فرش پر رکھنے کے بجائے لکڑی کے تختوں (Pallets) پر رکھیں۔
+• ہوا کا گزر اور صفائی: گودام میں ہوا کی مناسب آمدورفت رکھیں اور پرانے دانوں کا کچرا صاف کریں۔
+• معائنہ: ہر ہفتے درجہ حرارت اور نمی کا جائزہ لیں۔
+
+تحفظِ خوراک اور بیماری یا کیڑوں کے علاج کے لیے مقامی محکمہ زراعت (Agriculture Extension) کے ماہرین سے مشورہ ضرور کریں۔`;
+        }
+        return `[نمونہ ڈیمو جواب — آف لائن موڈ]
+
+السلام علیکم! کسان لنک ایگری اسسٹنٹ میں خوش آمدید۔ میں ان کاموں میں آپ کی رہنمائی کر سکتا ہوں:
+• فصل کی معیاری تفصیل لکھنا: خریداروں کا اعتماد بڑھانے کے لیے واضح معلومات۔
+• منڈی کی اصطلاحات: مثلاً من (40 کلوگرام)، گریڈ A، اور F.A.Q. معیار۔
+• کٹائی کے بعد ذخیرہ اندوزی: اناج اور پھلوں کو محفوظ رکھنے کے بنیادی طریقے۔
+
+اہم تنبیہ: میں براہِ راست منڈی کے تازہ نرخ (Live Prices) فراہم نہیں کرتا اور نہ ہی فصل کی بیماری کی حتمی تشخیص کی ضمانت دیتا ہوں۔ نرخوں کے لیے مقامی مارکیٹ کمیٹی اور بیماری کے لیے زرعی ماہر سے رجوع کریں۔`;
+      }
+
+      if (q.includes('description') || q.includes('write') || q.includes('basmati')) {
+        return `[Sample Demo Response — Offline Assistant Mode]
+
+Here is a clean, buyer-ready template for your KisanLink crop listing:
+
+• Lot Overview: Clean, single-variety [Crop & Variety Name] harvested on [Date] in [District/Tehsil].
+• Quality & Preparation: Machine-cleaned / hand-sorted to minimize foreign matter, packed uniformly in [50 kg breathable PP bags / ventilated crates].
+• Storage & Readiness: Stored in dry, pallet-raised storage away from moisture. Ready for buyer inspection and direct truck loading from [City].
+
+Tip: Avoid guessing moisture percentages if not tested with a meter—state simply that the lot is sun-dried and dry-stored.`;
+      }
+      if (q.includes('term') || q.includes('maund') || q.includes('jargon') || q.includes('grade') || q.includes('f.a.q')) {
+        return `[Sample Demo Response — Offline Assistant Mode]
+
+Common Pakistani agricultural marketplace terms explained:
+• Maund (Mann): Traditional weight unit equal to 40 kg across most Punjab grain markets (1 Metric Tonne = 1,000 kg = 25 Maunds).
+• F.A.Q. (Fair Average Quality): Baseline acceptable commercial quality free from major spoilage or excessive foreign matter.
+• Moisture %: Water content inside grain. Lower moisture generally reduces spoilage risk during storage and transit.
+• Bilty / Freight: Dispatch receipt and haulage fee from farm gate or mandi to the buyer's mill or warehouse.`;
+      }
+      if (q.includes('storage') || q.includes('post-harvest') || q.includes('store')) {
+        return `[Sample Demo Response — Offline Assistant Mode]
+
+General Post-Harvest Storage Best Practices (Educational Guidance):
+1. Dry Before Bagging: Ensure grains are thoroughly sun-dried or air-cured before sealing into bags or silos.
+2. Use Pallets & Wall Gaps: Stack bags on wooden pallets at least 15–20 cm off the floor and away from damp walls.
+3. Clean Warehouse Hygiene: Sweep out old grain dust and residues before loading new harvest lots.
+4. Ventilation & Inspection: Periodically inspect bags for heat buildup, condensation, or pest activity.
+
+Disclaimer: For specific pest control or disease management, consult a certified provincial Agriculture Extension officer rather than relying on unverified chemical advice.`;
+      }
+      if (q.includes('organize') || q.includes('checklist') || q.includes('prepare')) {
+        return `[Sample Demo Response — Offline Assistant Mode]
+
+Checklist to Organize a High-Trust Crop Listing:
+• Exact Weight & Unit: Specify clearly in kg or tonnes (e.g., 15 tonnes = 375 Maunds).
+• Honest Quality Grade: Select Export Grade, Grade A+, Grade A, or Standard FAQ based on sorting and cleanliness.
+• Harvest Date & Location: Accurate city/tehsil helps buyers estimate haulage cost using the KisanLink Transport Calculator.
+• Daylight Photos: Upload clear natural-light photos showing actual grain, cotton lint, or produce in crates.`;
+      }
+      return `[Sample Demo Response — Offline Assistant Mode]
+
+I can help you draft professional crop descriptions, organize listing details, understand Pakistani agricultural marketplace terminology (such as Maunds, F.A.Q., and grading), and review general post-harvest storage hygiene.
+
+Guardrail Notice: KisanLink AI does not invent live mandi prices, guarantee crop disease diagnoses, or state unverified advice as fact. For live rates check official local market committees, and for crop health consult a certified agronomist.`;
+    };
+
+    /* ============================================================
+       MAIN APPLICATION COMPONENT
+    ============================================================ */
+    function App() {
+      const [view, setView] = useState('home');
+      const [buyerTab, setBuyerTab] = useState('offers');
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      const [crops, setCrops] = useState(() => loadStorage('kisanlink_v1_crops', INITIAL_CROPS));
+      const [offers, setOffers] = useState(() => loadStorage('kisanlink_v1_offers', INITIAL_OFFERS));
+      const [favourites, setFavourites] = useState(() => loadStorage('kisanlink_v1_favs', ['c1', 'c7']));
+      const [inquiries, setInquiries] = useState(() => loadStorage('kisanlink_v1_inquiries', []));
+      const [activeFarmerId, setActiveFarmerId] = useState(() => loadStorage('kisanlink_v1_active_farmer', 'f1'));
+
+      const [selectedCropId, setSelectedCropId] = useState(null);
+      const [selectedFarmerId, setSelectedFarmerId] = useState(null);
+      const [editingCropId, setEditingCropId] = useState(null);
+      const [prefilledCalcCropId, setPrefilledCalcCropId] = useState(null);
+      const [toast, setToast] = useState(null);
+
+      useEffect(() => saveStorage('kisanlink_v1_crops', crops), [crops]);
+      useEffect(() => saveStorage('kisanlink_v1_offers', offers), [offers]);
+      useEffect(() => saveStorage('kisanlink_v1_favs', favourites), [favourites]);
+      useEffect(() => saveStorage('kisanlink_v1_inquiries', inquiries), [inquiries]);
+      useEffect(() => saveStorage('kisanlink_v1_active_farmer', activeFarmerId), [activeFarmerId]);
+
+      const notify = (title, message = '', type = 'success') => {
+        setToast({ title, message, type });
+      };
+
+      useEffect(() => {
+        if (!toast) return;
+        const t = setTimeout(() => setToast(null), 4200);
+        return () => clearTimeout(t);
+      }, [toast]);
+
+      const navigate = (nextView, options = {}) => {
+        if (nextView === 'list-crop' && !options.preserveEdit) {
+          setEditingCropId(null);
+        }
+        if (nextView === 'buyer' && options.buyerTab) {
+          setBuyerTab(options.buyerTab);
+        }
+        setView(nextView);
+        setMobileMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const handleStartEditCrop = (cropId) => {
+        setEditingCropId(cropId);
+        navigate('list-crop', { preserveEdit: true });
+      };
+
+      const toggleFavourite = (cropId) => {
+        setFavourites((prev) => {
+          const exists = prev.includes(cropId);
+          const next = exists ? prev.filter((id) => id !== cropId) : [...prev, cropId];
+          notify(
+            exists ? 'Removed from Favourites' : 'Saved to Favourites',
+            exists ? 'Listing removed from your saved shortlist.' : 'You can inspect saved lots in Marketplace or Buyer Portal.'
+          );
+          return next;
+        });
+      };
+
+      const getFarmer = (farmerId) =>
+        INITIAL_FARMERS.find((f) => f.id === farmerId) || INITIAL_FARMERS[0];
+
+      const handleCreateOrUpdateCrop = (payload) => {
+        if (editingCropId) {
+          setCrops((prev) => prev.map((c) => (c.id === editingCropId ? { ...c, ...payload } : c)));
+          notify('Crop Listing Updated', `${payload.name} changes are live in the marketplace.`);
+          setEditingCropId(null);
+        } else {
+          const chosenFarmerId = payload.farmerId || activeFarmerId;
+          const newCrop = {
+            ...payload,
+            id: `c_${Date.now()}`,
+            farmerId: chosenFarmerId
+          };
+          setCrops((prev) => [newCrop, ...prev]);
+          setActiveFarmerId(chosenFarmerId);
+          notify('Crop Listed Successfully', `${payload.name} is now visible in the KisanLink Marketplace.`);
+        }
+        navigate('marketplace');
+      };
+
+      const handleDeleteCrop = (cropId) => {
+        const target = crops.find((c) => c.id === cropId);
+        setCrops((prev) => prev.filter((c) => c.id !== cropId));
+        setOffers((prev) => prev.filter((o) => o.cropId !== cropId));
+        setFavourites((prev) => prev.filter((id) => id !== cropId));
+        if (editingCropId === cropId) setEditingCropId(null);
+        if (selectedCropId === cropId) setSelectedCropId(null);
+        notify('Listing Deleted', target ? `${target.name} has been removed.` : 'Listing removed.');
+      };
+
+      const handleSubmitOffer = (offerData) => {
+        const newOffer = {
+          ...offerData,
+          id: `o_${Date.now()}`,
+          status: 'pending',
+          createdAt: new Date().toISOString().slice(0, 10)
+        };
+        setOffers((prev) => [newOffer, ...prev]);
+        notify('Purchase Offer Sent', `Your offer of ${formatPKR(offerData.offeredPricePerUnit)}/${offerData.unit} has been sent to the farmer.`);
+      };
+
+      const handleUpdateOfferStatus = (offerId, status) => {
+        setOffers((prev) => prev.map((o) => (o.id === offerId ? { ...o, status } : o)));
+        notify(
+          status === 'accepted' ? 'Offer Accepted' : 'Offer Declined',
+          status === 'accepted'
+            ? 'Dashboard metrics and Buyer Portal status have been updated.'
+            : 'The buyer has been notified in the Buyer Portal.'
+        );
+      };
+
+      const handleWithdrawOffer = (offerId) => {
+        setOffers((prev) => prev.filter((o) => o.id !== offerId));
+        notify('Offer Withdrawn', 'Your pending offer was removed.');
+      };
+
+      const handleSendInquiry = (farmerId, inquiry) => {
+        setInquiries((prev) => [
+          { ...inquiry, id: `inq_${Date.now()}`, farmerId, date: new Date().toISOString().slice(0, 10) },
+          ...prev
+        ]);
+        notify('Inquiry Sent', 'Your direct message has been saved for this demo farmer profile.');
+      };
+
+      const handleResetDemo = () => {
+        setCrops(INITIAL_CROPS);
+        setOffers(INITIAL_OFFERS);
+        setFavourites(['c1', 'c7']);
+        setInquiries([]);
+        setActiveFarmerId('f1');
+        setEditingCropId(null);
+        setSelectedCropId(null);
+        notify('Demo Data Restored', 'All listings, offers, and dashboard metrics reset to initial sample state.');
+      };
+
+      const selectedCrop = crops.find((c) => c.id === selectedCropId) || null;
+      const selectedFarmer = INITIAL_FARMERS.find((f) => f.id === selectedFarmerId) || null;
+      const editingCrop = crops.find((c) => c.id === editingCropId) || null;
+
+      const navItems = [
+        { id: 'home', label: 'Home', icon: 'sprout' },
+        { id: 'marketplace', label: 'Marketplace', icon: 'market' },
+        { id: 'dashboard', label: 'Farmer Dashboard', icon: 'dashboard' },
+        { id: 'list-crop', label: 'List Crop', icon: 'plus' },
+        { id: 'buyer', label: 'Buyer Portal', icon: 'buyer' },
+        { id: 'calculator', label: 'Calculator', icon: 'calculator' },
+        { id: 'ai', label: 'AI Assistant', icon: 'sparkles' }
+      ];
+
+      return (
+        <div className="min-h-screen flex flex-col bg-cream text-charcoal">
+          <header className="sticky top-0 z-40 bg-forest/95 backdrop-blur-md text-cream border-b border-white/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16 lg:h-[72px]">
+                <button
+                  onClick={() => navigate('home')}
+                  className="flex items-center gap-3 text-left group"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-limeElectric text-forest flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <Icon name="sprout" className="w-5 h-5" strokeWidth={2.1} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-display font-extrabold text-lg tracking-tight text-cream">KisanLink</span>
+                      <span className="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emeraldRich/60 text-limeElectric border border-limeElectric/20">
+                        Demo Prototype
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-sage leading-none mt-0.5">Pakistan Smart Agri Marketplace</p>
+                  </div>
+                </button>
+
+                <nav className="hidden lg:flex items-center gap-1">
+                  {navItems.map((item) => {
+                    const active = view === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => navigate(item.id)}
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
+                          active
+                            ? 'bg-limeElectric text-forest font-semibold shadow-sm'
+                            : 'text-cream/85 hover:text-cream hover:bg-white/10'
+                        }`}
+                      >
+                        <Icon name={item.icon} className="w-4 h-4" />
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => navigate('buyer', { buyerTab: 'saved' })}
+                    className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-cream border border-white/10 transition"
+                    title="View Saved Listings"
+                  >
+                    <Icon name="heartFill" className="w-3.5 h-3.5 text-limeElectric" />
+                    <span>Saved ({favourites.length})</span>
+                  </button>
+                  <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="lg:hidden p-2 rounded-xl bg-white/10 text-cream hover:bg-white/15"
+                    aria-label="Toggle Menu"
+                  >
+                    <Icon name={mobileMenuOpen ? 'x' : 'menu'} className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {mobileMenuOpen && (
+              <div className="lg:hidden bg-forest border-t border-white/10 px-4 py-3 space-y-1 animate-fade-up">
+                {navItems.map((item) => {
+                  const active = view === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => navigate(item.id)}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                        active ? 'bg-limeElectric text-forest font-semibold' : 'text-cream/90 hover:bg-white/10'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon name={item.icon} className="w-4 h-4" />
+                        {item.label}
+                      </span>
+                      <Icon name="arrowRight" className="w-4 h-4 opacity-60" />
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={() => navigate('buyer', { buyerTab: 'saved' })}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-limeElectric hover:bg-white/10"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon name="heartFill" className="w-4 h-4" />
+                    Saved Crops ({favourites.length})
+                  </span>
+                  <Icon name="arrowRight" className="w-4 h-4 opacity-60" />
+                </button>
+              </div>
+            )}
+          </header>
+
+          <main className="flex-1">
+            {view === 'home' && (
+              <LandingPage
+                crops={crops}
+                farmers={INITIAL_FARMERS}
+                offers={offers}
+                favourites={favourites}
+                onToggleFav={toggleFavourite}
+                onSelectCrop={(id) => setSelectedCropId(id)}
+                onSelectFarmer={(id) => setSelectedFarmerId(id)}
+                onNavigate={navigate}
+              />
+            )}
+
+            {view === 'marketplace' && (
+              <MarketplaceView
+                crops={crops}
+                farmers={INITIAL_FARMERS}
+                favourites={favourites}
+                onToggleFav={toggleFavourite}
+                onSelectCrop={(id) => setSelectedCropId(id)}
+                onSelectFarmer={(id) => setSelectedFarmerId(id)}
+                onGoToList={() => navigate('list-crop')}
+              />
+            )}
+
+            {view === 'dashboard' && (
+              <FarmerDashboardView
+                crops={crops}
+                offers={offers}
+                farmers={INITIAL_FARMERS}
+                activeFarmerId={activeFarmerId}
+                onChangeFarmer={setActiveFarmerId}
+                onEditCrop={handleStartEditCrop}
+                onDeleteCrop={handleDeleteCrop}
+                onUpdateOfferStatus={handleUpdateOfferStatus}
+                onGoToList={() => navigate('list-crop')}
+                onSelectFarmer={(id) => setSelectedFarmerId(id)}
+                onResetDemo={handleResetDemo}
+              />
+            )}
+
+            {view === 'list-crop' && (
+              <ListCropView
+                farmers={INITIAL_FARMERS}
+                activeFarmerId={activeFarmerId}
+                editingCrop={editingCrop}
+                onCancelEdit={() => { setEditingCropId(null); navigate('dashboard'); }}
+                onSubmitCrop={handleCreateOrUpdateCrop}
+                onNotify={notify}
+              />
+            )}
+
+            {view === 'buyer' && (
+              <BuyerPortalView
+                crops={crops}
+                offers={offers}
+                farmers={INITIAL_FARMERS}
+                favourites={favourites}
+                activeTab={buyerTab}
+                onChangeTab={setBuyerTab}
+                onToggleFav={toggleFavourite}
+                onSelectCrop={(id) => setSelectedCropId(id)}
+                onSelectFarmer={(id) => setSelectedFarmerId(id)}
+                onWithdrawOffer={handleWithdrawOffer}
+                onNavigate={navigate}
+              />
+            )}
+
+            {view === 'calculator' && (
+              <PriceTransportCalculatorView
+                crops={crops}
+                prefilledCropId={prefilledCalcCropId}
+                onClearPrefill={() => setPrefilledCalcCropId(null)}
+              />
+            )}
+
+            {view === 'ai' && (
+              <AiAssistantView onNotify={notify} />
+            )}
+          </main>
+
+          <footer className="bg-forest text-cream border-t border-white/10 mt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div className="md:col-span-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-limeElectric text-forest flex items-center justify-center">
+                      <Icon name="sprout" className="w-5 h-5" />
+                    </div>
+                    <span className="font-display font-extrabold text-xl">KisanLink</span>
+                  </div>
+                  <p className="text-sage text-sm mt-3 max-w-md leading-relaxed">
+                    A smart agricultural marketplace prototype engineered to connect Pakistani growers in Lahore, Multan, Faisalabad, Bahawalpur, Sahiwal, and Rawalpindi directly with verified commercial buyers.
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-sage">
+                    <Icon name="info" className="w-3.5 h-3.5 text-limeElectric shrink-0" />
+                    <span>Demonstration prototype: All profiles, prices in PKR, and metrics are sample demo data.</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="font-display font-bold text-sm uppercase tracking-wider text-limeElectric mb-3">Platform</h4>
+                  <ul className="space-y-2 text-sm text-sage">
+                    <li><button onClick={() => navigate('marketplace')} className="hover:text-cream transition">Explore Marketplace</button></li>
+                    <li><button onClick={() => navigate('dashboard')} className="hover:text-cream transition">Farmer Dashboard</button></li>
+                    <li><button onClick={() => navigate('list-crop')} className="hover:text-cream transition">List Your Crop</button></li>
+                    <li><button onClick={() => navigate('buyer', { buyerTab: 'offers' })} className="hover:text-cream transition">Buyer Portal</button></li>
+                    <li><button onClick={() => navigate('calculator')} className="hover:text-cream transition">Transport Calculator</button></li>
+                    <li><button onClick={() => navigate('ai')} className="hover:text-cream transition">AI Agri Assistant</button></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-display font-bold text-sm uppercase tracking-wider text-limeElectric mb-3">Regional Hubs & Contact</h4>
+                  <ul className="space-y-2 text-sm text-sage">
+                    <li>Lahore • Multan • Faisalabad</li>
+                    <li>Bahawalpur • Sahiwal • Rawalpindi</li>
+                    <li className="pt-2 text-cream">hello@kisanlink.demo</li>
+                    <li>+92 (300) 000-DEMO</li>
+                    <li className="pt-2">
+                      <button
+                        onClick={handleResetDemo}
+                        className="inline-flex items-center gap-1.5 text-xs text-limeElectric hover:underline"
+                      >
+                        <Icon name="refresh" className="w-3.5 h-3.5" />
+                        Reset Sample Demo Data
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage">
+                <p>© 2026 KisanLink AgriTech Prototype. Built for transparent Pakistani agricultural trade.</p>
+                <p>Currency: PKR • Demo Data Mode Active</p>
+              </div>
+            </div>
+          </footer>
+
+          {selectedCrop && (
+            <CropDetailModal
+              crop={selectedCrop}
+              farmer={getFarmer(selectedCrop.farmerId)}
+              isFav={favourites.includes(selectedCrop.id)}
+              onToggleFav={() => toggleFavourite(selectedCrop.id)}
+              onClose={() => setSelectedCropId(null)}
+              onOpenFarmer={(fid) => {
+                setSelectedCropId(null);
+                setSelectedFarmerId(fid);
+              }}
+              onOpenCalculator={(cid) => {
+                setSelectedCropId(null);
+                setPrefilledCalcCropId(cid);
+                navigate('calculator');
+              }}
+              onSubmitOffer={handleSubmitOffer}
+            />
+          )}
+
+          {selectedFarmer && (
+            <FarmerProfileModal
+              farmer={selectedFarmer}
+              farmerCrops={crops.filter((c) => c.farmerId === selectedFarmer.id)}
+              farmerInquiries={inquiries.filter((i) => i.farmerId === selectedFarmer.id)}
+              onClose={() => setSelectedFarmerId(null)}
+              onSelectCrop={(cid) => {
+                setSelectedFarmerId(null);
+                setSelectedCropId(cid);
+              }}
+              onSendInquiry={(payload) => handleSendInquiry(selectedFarmer.id, payload)}
+            />
+          )}
+
+          <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
+        </div>
+      );
+    }
+
+    /* ============================================================
+       1. LANDING PAGE
+    ============================================================ */
+    function LandingPage({ crops, farmers, offers, favourites, onToggleFav, onSelectCrop, onSelectFarmer, onNavigate }) {
+      const featuredCrops = crops.slice(0, 3);
+      const getFarmer = (id) => farmers.find((f) => f.id === id) || farmers[0];
+
+      return (
+        <div>
+          <section className="relative bg-forest text-cream overflow-hidden">
+            <div className="absolute inset-0">
+              <SmartImage
+                src={HERO_IMAGE}
+                alt="Golden wheat agricultural landscape in Pakistan"
+                fallbackLabel="Pakistan Agriculture"
+                className="w-full h-full object-cover opacity-35"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-forest via-forest/90 to-forest/55" />
+            </div>
+
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+              <div className="max-w-3xl">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldRich/40 border border-limeElectric/30 text-limeElectric text-xs font-semibold tracking-wide mb-6">
+                  <span className="w-2 h-2 rounded-full bg-limeElectric animate-pulse" />
+                  <span>SMART AGRITECH INFRASTRUCTURE • SAMPLE PROTOTYPE</span>
+                </div>
+
+                <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-cream">
+                  Connecting Pakistan's Farmers to Better Markets.
+                </h1>
+
+                <p className="mt-5 text-base sm:text-lg text-sage max-w-2xl leading-relaxed">
+                  KisanLink removes opaque middleman layers by linking growers across Punjab and Potohar directly with mills, exporters, and wholesale buyers—with transparent PKR offers, net transport calculators, and bilingual AI listing guidance.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <button
+                    onClick={() => onNavigate('marketplace')}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-limeElectric text-forest font-display font-bold text-sm sm:text-base hover:brightness-95 transition shadow-card"
+                  >
+                    <span>Explore Marketplace</span>
+                    <Icon name="arrowRight" className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => onNavigate('list-crop')}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-cream border border-white/20 font-display font-semibold text-sm sm:text-base transition"
+                  >
+                    <Icon name="plus" className="w-4 h-4 text-limeElectric" />
+                    <span>Join as a Farmer</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-14 pt-8 border-t border-white/15">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-limeElectric">
+                    Platform Snapshot (Sample Demonstration Data)
+                  </span>
+                  <span className="text-[11px] text-sage hidden sm:inline">
+                    Live-synced with your active demo listings & offers
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+                    <p className="text-xs text-sage">Farmers Registered (Sample)</p>
+                    <p className="font-display font-extrabold text-2xl sm:text-3xl text-limeElectric mt-1">
+                      <AnimatedStat target={1420} suffix="+" />
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+                    <p className="text-xs text-sage">Active Crop Listings (Demo)</p>
+                    <p className="font-display font-extrabold text-2xl sm:text-3xl text-cream mt-1">
+                      <AnimatedStat target={crops.length} />
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+                    <p className="text-xs text-sage">Buyer Connections (Sample)</p>
+                    <p className="font-display font-extrabold text-2xl sm:text-3xl text-limeElectric mt-1">
+                      <AnimatedStat target={3890 + offers.length} suffix="+" />
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+                    <p className="text-xs text-sage">Crops Available</p>
+                    <p className="font-display font-extrabold text-2xl sm:text-3xl text-cream mt-1">
+                      <AnimatedStat target={CATEGORIES.length} suffix=" Categories" />
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-emeraldRich">Sample Marketplace Lots</span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1">Featured Harvest Listings</h2>
+              </div>
+              <button
+                onClick={() => onNavigate('marketplace')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldRich hover:text-forest"
+              >
+                <span>View all {crops.length} listings</span>
+                <Icon name="arrowRight" className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {featuredCrops.map((crop) => (
+                <CropCard
+                  key={crop.id}
+                  crop={crop}
+                  farmer={getFarmer(crop.farmerId)}
+                  isFav={favourites.includes(crop.id)}
+                  onToggleFav={() => onToggleFav(crop.id)}
+                  onSelectCrop={() => onSelectCrop(crop.id)}
+                  onSelectFarmer={() => onSelectFarmer(crop.farmerId)}
+                />
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-sageSoft/70 border-y border-forest/10 py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-2xl mb-10">
+                <span className="text-xs font-bold uppercase tracking-wider text-emeraldRich">Transparent Workflow</span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1">How KisanLink Works</h2>
+                <p className="text-sm text-charcoal/75 mt-2">
+                  Built around practical Pakistani mandi realities—from 40 kg Maund conversions to freight planning before accepting an offer.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    step: '01',
+                    icon: 'upload',
+                    title: 'Farmers List Verified Lots',
+                    desc: 'Add crop type, quantity in kg or tonnes, asking price in PKR, harvest date, quality grade, and field photos—with optional AI description help.'
+                  },
+                  {
+                    step: '02',
+                    icon: 'buyer',
+                    title: 'Buyers Submit Direct Offers',
+                    desc: 'Flour mills, ginning factories, and wholesalers filter by city and crop, review farmer history, and send transparent PKR offers.'
+                  },
+                  {
+                    step: '03',
+                    icon: 'truck',
+                    title: 'Calculate Net Return & Dispatch',
+                    desc: 'Farmers evaluate offers alongside transport and mandi expenses in our calculator before accepting or declining directly in their dashboard.'
+                  }
+                ].map((item) => (
+                  <div key={item.step} className="bg-cream rounded-2xl p-6 border border-forest/10 shadow-card">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-forest text-limeElectric flex items-center justify-center">
+                        <Icon name={item.icon} className="w-5 h-5" />
+                      </div>
+                      <span className="font-display font-extrabold text-2xl text-forest/20">{item.step}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-lg text-forest">{item.title}</h3>
+                    <p className="text-sm text-charcoal/75 mt-2 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="rounded-3xl bg-forest text-cream p-8 shadow-elevated">
+                <span className="inline-block px-3 py-1 rounded-full bg-limeElectric text-forest text-xs font-bold uppercase tracking-wider">
+                  For Pakistani Farmers
+                </span>
+                <h3 className="font-display font-extrabold text-2xl mt-4">Keep More Value From Every Harvest</h3>
+                <ul className="mt-6 space-y-4 text-sm text-cream/90">
+                  {[
+                    'Publish crop lots in minutes with English & Urdu AI listing guidance.',
+                    'Compare competing buyer offers side-by-side inside your Farmer Dashboard.',
+                    'Calculate net farm-gate income after deducting freight and mandi costs.',
+                    'Build a digital reputation profile showcasing completed sales and quality grades.'
+                  ].map((text, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="mt-0.5 p-1 rounded-full bg-limeElectric/20 text-limeElectric">
+                        <Icon name="check" className="w-3.5 h-3.5" />
+                      </span>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  onClick={() => onNavigate('dashboard')}
+                  className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-limeElectric text-forest font-bold text-sm hover:brightness-95 transition"
+                >
+                  <span>Open Farmer Dashboard</span>
+                  <Icon name="arrowRight" className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="rounded-3xl bg-white/75 border border-forest/10 p-8 shadow-card">
+                <span className="inline-block px-3 py-1 rounded-full bg-emeraldRich/15 text-emeraldRich text-xs font-bold uppercase tracking-wider">
+                  For Commercial Buyers
+                </span>
+                <h3 className="font-display font-extrabold text-2xl text-forest mt-4">Source Directly at Farm-Gate Clarity</h3>
+                <ul className="mt-6 space-y-4 text-sm text-charcoal/85">
+                  {[
+                    'Filter available Wheat, Basmati Rice, Cotton, Maize, Sugarcane & Produce by city.',
+                    'Inspect harvest dates, quality grades, and grower profiles before making an offer.',
+                    'Track every pending, accepted, and rejected purchase offer in one Buyer Portal.',
+                    'Save priority lots and coordinate regional freight across Punjab and Potohar.'
+                  ].map((text, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <span className="mt-0.5 p-1 rounded-full bg-emeraldRich/15 text-emeraldRich">
+                        <Icon name="check" className="w-3.5 h-3.5" />
+                      </span>
+                      <span>{text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  onClick={() => onNavigate('buyer', { buyerTab: 'offers' })}
+                  className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest text-cream font-bold text-sm hover:bg-emeraldRich transition"
+                >
+                  <span>Enter Buyer Portal</span>
+                  <Icon name="arrowRight" className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-emeraldRich">Community Voices (Demo Profiles)</span>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-forest mt-1">Designed for Real Pakistani Agri Workflows</h2>
+              </div>
+              <span className="text-xs text-charcoal/60">Fictional demonstration testimonials for buildathon showcase</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  name: 'Chaudhry Tariq Mahmood',
+                  role: 'Wheat & Mango Grower • Multan',
+                  quote: 'Knowing our exact net PKR return after truck freight helps us decide immediately whether an offer from Lahore makes sense.'
+                },
+                {
+                  name: 'Hamza Alvi',
+                  role: 'Procurement Lead, Crescent Flour • Lahore',
+                  quote: 'Filtering milling wheat lots by harvest date and city saves days of phone calls across district mandis.'
+                },
+                {
+                  name: 'Sardar Bilal Ahmed',
+                  role: 'Hybrid Maize Producer • Sahiwal',
+                  quote: 'Having Urdu guidance in the AI Assistant makes writing clean grain descriptions straightforward for our farm team.'
+                }
+              ].map((t, idx) => (
+                <div key={idx} className="rounded-2xl bg-white/75 border border-forest/10 p-6 shadow-card flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageSoft text-forest">
+                        Demo Profile
+                      </span>
+                      <Icon name="shield" className="w-4 h-4 text-emeraldRich" />
+                    </div>
+                    <p className="text-sm text-charcoal/85 leading-relaxed">"{t.quote}"</p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-forest/10">
+                    <p className="font-display font-bold text-sm text-forest">{t.name}</p>
+                    <p className="text-xs text-charcoal/65">{t.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       SHARED CROP CARD
+    ============================================================ */
+    function CropCard({ crop, farmer, isFav, onToggleFav, onSelectCrop, onSelectFarmer }) {
+      const perKg = getPerKgPrice(crop.pricePerUnit, crop.unit);
+      return (
+        <article className="group rounded-2xl bg-white/85 border border-forest/10 shadow-card hover:shadow-elevated transition-all overflow-hidden flex flex-col">
+          <div
+            onClick={onSelectCrop}
+            className="relative h-48 overflow-hidden bg-forest/10 cursor-pointer"
+          >
+            <SmartImage
+              src={crop.image}
+              alt={crop.name}
+              fallbackLabel={crop.category}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
+            <div className="absolute top-3 left-3 flex items-center gap-1.5">
+              <span className="px-2.5 py-1 rounded-full bg-forest/90 text-limeElectric text-[11px] font-bold">
+                {crop.category}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-semibold">
+                {crop.quality}
+              </span>
+            </div>
+            <button
+              onClick={(e) => { e.stopPropagation(); onToggleFav(); }}
+              className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md transition ${
+                isFav ? 'bg-limeElectric text-forest' : 'bg-forest/65 text-cream hover:bg-forest'
+              }`}
+              aria-label="Toggle favourite"
+            >
+              <Icon name={isFav ? 'heartFill' : 'heart'} className="w-4 h-4" />
+            </button>
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-cream text-xs">
+              <span className="inline-flex items-center gap-1 font-medium">
+                <Icon name="mapPin" className="w-3.5 h-3.5 text-limeElectric" />
+                {crop.city}
+              </span>
+              <span className="inline-flex items-center gap-1 text-cream/90">
+                <Icon name="calendar" className="w-3.5 h-3.5 text-limeElectric" />
+                {crop.harvestDate}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3
+                onClick={onSelectCrop}
+                className="font-display font-bold text-lg text-forest leading-snug cursor-pointer hover:text-emeraldRich transition"
+              >
+                {crop.name}
+              </h3>
+
+              <button
+                onClick={onSelectFarmer}
+                className="mt-2 inline-flex items-center gap-2 text-xs text-charcoal/75 hover:text-emeraldRich transition"
+              >
+                <Icon name="user" className="w-3.5 h-3.5 text-emeraldRich" />
+                <span className="font-medium underline decoration-forest/25 underline-offset-2">{farmer.name}</span>
+              </button>
+
+              <div className="mt-4 grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-cream/90 border border-forest/10">
+                <div>
+                  <p className="text-[11px] text-charcoal/60">Available Qty</p>
+                  <p className="font-display font-bold text-sm text-forest tabular-nums">
+                    {Number(crop.quantity).toLocaleString('en-PK')} {crop.unit}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-charcoal/60">Asking Price</p>
+                  <p className="font-display font-bold text-sm text-emeraldRich tabular-nums">
+                    {formatPKR(crop.pricePerUnit)}<span className="text-[11px] font-normal text-charcoal/65">/{crop.unit === 'tonnes' ? 't' : 'kg'}</span>
+                  </p>
+                  <p className="text-[10px] text-charcoal/55 tabular-nums">~PKR {perKg.toFixed(0)}/kg</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 flex items-center gap-2">
+              <button
+                onClick={onSelectCrop}
+                className="flex-1 py-2.5 px-3 rounded-xl bg-forest text-cream hover:bg-emeraldRich text-xs font-bold transition"
+              >
+                View & Make Offer
+              </button>
+              <button
+                onClick={onSelectFarmer}
+                className="py-2.5 px-3 rounded-xl bg-sageSoft hover:bg-sage/40 text-forest text-xs font-semibold transition"
+              >
+                Farmer
+              </button>
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    /* ============================================================
+       2. AGRICULTURAL MARKETPLACE
+    ============================================================ */
+    function MarketplaceView({ crops, farmers, favourites, onToggleFav, onSelectCrop, onSelectFarmer, onGoToList }) {
+      const [search, setSearch] = useState('');
+      const [category, setCategory] = useState('All');
+      const [city, setCity] = useState('All');
+      const [sortBy, setSortBy] = useState('newest');
+      const [onlyFavs, setOnlyFavs] = useState(false);
+
+      const getFarmer = (id) => farmers.find((f) => f.id === id) || farmers[0];
+
+      const filteredCrops = useMemo(() => {
+        let list = crops.filter((c) => {
+          const farmer = getFarmer(c.farmerId);
+          const q = search.trim().toLowerCase();
+          const matchSearch =
+            !q ||
+            c.name.toLowerCase().includes(q) ||
+            c.category.toLowerCase().includes(q) ||
+            c.city.toLowerCase().includes(q) ||
+            farmer.name.toLowerCase().includes(q);
+          const matchCat = category === 'All' || c.category === category;
+          const matchCity = city === 'All' || c.city === city;
+          const matchFav = !onlyFavs || favourites.includes(c.id);
+          return matchSearch && matchCat && matchCity && matchFav;
+        });
+
+        list = [...list].sort((a, b) => {
+          const priceA = getPerKgPrice(a.pricePerUnit, a.unit);
+          const priceB = getPerKgPrice(b.pricePerUnit, b.unit);
+          if (sortBy === 'price-asc') return priceA - priceB;
+          if (sortBy === 'price-desc') return priceB - priceA;
+          return (Date.parse(b.harvestDate) || 0) - (Date.parse(a.harvestDate) || 0);
+        });
+        return list;
+      }, [crops, farmers, search, category, city, sortBy, onlyFavs, favourites]);
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldRich">
+                <Icon name="market" className="w-3.5 h-3.5" />
+                Live Interactive Demo Marketplace
+              </span>
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-forest mt-1">
+                Agricultural Crop Marketplace
+              </h1>
+              <p className="text-sm text-charcoal/70 mt-1">
+                Sample crop listings across Pakistan priced in PKR. Click any listing to view details or submit a purchase offer.
+              </p>
+            </div>
+            <button
+              onClick={onGoToList}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest text-limeElectric font-bold text-sm hover:bg-emeraldRich transition shadow-card self-start md:self-auto"
+            >
+              <Icon name="plus" className="w-4 h-4" />
+              <span>List Your Crop</span>
+            </button>
+          </div>
+
+          <div className="rounded-2xl bg-white/80 border border-forest/10 p-4 sm:p-5 shadow-card mb-6 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div className="md:col-span-5 relative">
+                <Icon name="search" className="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search crops, varieties, or farmer names..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                />
+              </div>
+              <div className="md:col-span-3">
+                <select
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                >
+                  <option value="All">All Pakistani Cities</option>
+                  {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                >
+                  <option value="newest">Newest Harvest</option>
+                  <option value="price-asc">Price: Low to High (PKR/kg)</option>
+                  <option value="price-desc">Price: High to Low (PKR/kg)</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <button
+                  onClick={() => setOnlyFavs(!onlyFavs)}
+                  className={`w-full py-2.5 px-3 rounded-xl text-sm font-semibold border flex items-center justify-center gap-1.5 transition ${
+                    onlyFavs
+                      ? 'bg-forest text-limeElectric border-forest'
+                      : 'bg-cream text-forest border-forest/15 hover:bg-sageSoft'
+                  }`}
+                >
+                  <Icon name={onlyFavs ? 'heartFill' : 'heart'} className="w-4 h-4" />
+                  <span>Saved ({favourites.length})</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {['All', ...CATEGORIES].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                    category === cat
+                      ? 'bg-forest text-limeElectric shadow-sm'
+                      : 'bg-sageSoft/70 text-forest hover:bg-sageSoft'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-charcoal/70 mb-4 px-1">
+            <span>Showing <strong className="text-forest">{filteredCrops.length}</strong> sample crop listing(s)</span>
+            {(search || category !== 'All' || city !== 'All' || onlyFavs) && (
+              <button
+                onClick={() => { setSearch(''); setCategory('All'); setCity('All'); setOnlyFavs(false); }}
+                className="text-emeraldRich font-semibold hover:underline"
+              >
+                Reset all filters
+              </button>
+            )}
+          </div>
+
+          {filteredCrops.length === 0 ? (
+            <div className="rounded-3xl bg-white/75 border border-forest/10 p-12 text-center shadow-card">
+              <div className="w-12 h-12 rounded-2xl bg-sageSoft text-forest flex items-center justify-center mx-auto mb-4">
+                <Icon name="search" className="w-6 h-6" />
+              </div>
+              <h3 className="font-display font-bold text-xl text-forest">No matching crop listings found</h3>
+              <p className="text-sm text-charcoal/70 mt-1 max-w-md mx-auto">
+                Try clearing your city or category filters, or publish a new crop lot to the demo marketplace.
+              </p>
+              <button
+                onClick={() => { setSearch(''); setCategory('All'); setCity('All'); setOnlyFavs(false); }}
+                className="mt-5 px-5 py-2.5 rounded-xl bg-forest text-limeElectric text-sm font-bold"
+              >
+                Clear Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredCrops.map((crop) => (
+                <CropCard
+                  key={crop.id}
+                  crop={crop}
+                  farmer={getFarmer(crop.farmerId)}
+                  isFav={favourites.includes(crop.id)}
+                  onToggleFav={() => onToggleFav(crop.id)}
+                  onSelectCrop={() => onSelectCrop(crop.id)}
+                  onSelectFarmer={() => onSelectFarmer(crop.farmerId)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* ============================================================
+       3. FARMER DASHBOARD
+    ============================================================ */
+    function FarmerDashboardView({
+      crops,
+      offers,
+      farmers,
+      activeFarmerId,
+      onChangeFarmer,
+      onEditCrop,
+      onDeleteCrop,
+      onUpdateOfferStatus,
+      onGoToList,
+      onSelectFarmer,
+      onResetDemo
+    }) {
+      const [hoveredMonth, setHoveredMonth] = useState(null);
+      const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+      const currentFarmer = farmers.find((f) => f.id === activeFarmerId) || farmers[0];
+
+      const farmerCrops = crops.filter((c) => c.farmerId === activeFarmerId);
+      const farmerOffers = offers.filter((o) => o.farmerId === activeFarmerId);
+      const acceptedOffers = farmerOffers.filter((o) => o.status === 'accepted');
+
+      const inventoryValue = farmerCrops.reduce(
+        (sum, c) => sum + Number(c.quantity) * Number(c.pricePerUnit),
+        0
+      );
+      const acceptedDealValue = acceptedOffers.reduce(
+        (sum, o) => sum + Number(o.quantity) * Number(o.offeredPricePerUnit),
+        0
+      );
+      const acceptedTonnes = acceptedOffers.reduce(
+        (sum, o) => sum + getTotalKg(o.quantity, o.unit) / 1000,
+        0
+      );
+      const completedSalesCount = currentFarmer.completedSalesBase + acceptedOffers.length;
+      const estimatedTotalValue = inventoryValue + acceptedDealValue;
+
+      const monthlyData = useMemo(
+        () =>
+          DEMO_MONTHLY_SALES.map((d) =>
+            d.month === 'Dec'
+              ? {
+                  ...d,
+                  valuePkr: d.valuePkr + acceptedDealValue,
+                  tonnes: Math.round((d.tonnes + acceptedTonnes) * 10) / 10
+                }
+              : d
+          ),
+        [acceptedDealValue, acceptedTonnes]
+      );
+
+      const maxChartValue = Math.max(1, ...monthlyData.map((d) => d.valuePkr));
+
+      const categorySummary = useMemo(() => {
+        const map = {};
+        farmerCrops.forEach((c) => {
+          const val = Number(c.quantity) * Number(c.pricePerUnit);
+          map[c.category] = (map[c.category] || 0) + val;
+        });
+        return Object.entries(map).map(([cat, val]) => ({
+          category: cat,
+          value: val,
+          pct: inventoryValue > 0 ? Math.round((val / inventoryValue) * 100) : 0
+        }));
+      }, [farmerCrops, inventoryValue]);
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldRich/15 text-emeraldRich text-xs font-bold uppercase tracking-wider">
+                <span>Sample Demo Farmer Workspace</span>
+              </div>
+              <h1 className="font-display font-extrabold text-3xl text-forest mt-2">
+                Farmer Operations Dashboard
+              </h1>
+              <p className="text-sm text-charcoal/70 mt-1">
+                Metrics update automatically as you add/edit crops or accept/decline buyer offers.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 bg-white/80 border border-forest/15 rounded-xl px-3 py-2">
+                <span className="text-xs font-semibold text-charcoal/65">Demo Account:</span>
+                <select
+                  value={activeFarmerId}
+                  onChange={(e) => {
+                    onChangeFarmer(e.target.value);
+                    setConfirmDeleteId(null);
+                  }}
+                  className="bg-transparent text-sm font-bold text-forest focus:outline-none"
+                >
+                  {farmers.map((f) => (
+                    <option key={f.id} value={f.id}>{f.name} ({f.city})</option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                onClick={() => onSelectFarmer(activeFarmerId)}
+                className="px-4 py-2.5 rounded-xl bg-sageSoft text-forest text-sm font-semibold hover:bg-sage/40 transition"
+              >
+                Public Profile
+              </button>
+
+              <button
+                onClick={onGoToList}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-limeElectric text-sm font-bold hover:bg-emeraldRich transition shadow-card"
+              >
+                <Icon name="plus" className="w-4 h-4" />
+                <span>List New Crop</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div className="rounded-2xl bg-forest text-cream p-5 shadow-card">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-sage">Active Crop Listings</span>
+                <Icon name="sprout" className="w-4 h-4 text-limeElectric" />
+              </div>
+              <p className="font-display font-extrabold text-3xl text-limeElectric mt-2 tabular-nums">
+                {farmerCrops.length}
+              </p>
+              <p className="text-[11px] text-sage mt-1">Live synced from your inventory</p>
+            </div>
+
+            <div className="rounded-2xl bg-white/85 border border-forest/10 p-5 shadow-card">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-charcoal/65">Total Offers Received</span>
+                <Icon name="buyer" className="w-4 h-4 text-emeraldRich" />
+              </div>
+              <p className="font-display font-extrabold text-3xl text-forest mt-2 tabular-nums">
+                {farmerOffers.length}
+              </p>
+              <p className="text-[11px] text-emeraldRich font-medium mt-1">
+                {farmerOffers.filter((o) => o.status === 'pending').length} pending review
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/85 border border-forest/10 p-5 shadow-card">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-charcoal/65">Completed Sales (Demo)</span>
+                <Icon name="check" className="w-4 h-4 text-emeraldRich" />
+              </div>
+              <p className="font-display font-extrabold text-3xl text-forest mt-2 tabular-nums">
+                {completedSalesCount}
+              </p>
+              <p className="text-[11px] text-charcoal/60 mt-1">
+                Includes {acceptedOffers.length} accepted platform deal(s)
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-emeraldRich text-cream p-5 shadow-card">
+              <div className="flex items-center justify-between">
+                <span className="text-xs text-cream/80">Est. Sales & Stock Value</span>
+                <Icon name="trendUp" className="w-4 h-4 text-limeElectric" />
+              </div>
+              <p className="font-display font-extrabold text-2xl text-limeElectric mt-2 tabular-nums">
+                {formatPKR(estimatedTotalValue)}
+              </p>
+              <p className="text-[11px] text-cream/80 mt-1">Sample valuation in PKR</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <div className="lg:col-span-7 rounded-2xl bg-white/85 border border-forest/10 p-6 shadow-card">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                  <h2 className="font-display font-bold text-lg text-forest">Monthly Sales Trajectory (Sample Demo Data)</h2>
+                  <p className="text-xs text-charcoal/65">Jul–Dec 2026 sample trend (Dec includes live accepted demo deals)</p>
+                </div>
+                {hoveredMonth !== null && (
+                  <div className="px-3 py-1.5 rounded-xl bg-forest text-limeElectric text-xs font-bold tabular-nums">
+                    {monthlyData[hoveredMonth].month}: {formatPKR(monthlyData[hoveredMonth].valuePkr)} ({monthlyData[hoveredMonth].tonnes}t)
+                  </div>
+                )}
+              </div>
+
+              <div className="h-56 flex items-end gap-3 sm:gap-5 pt-6 pb-2 border-b border-forest/10">
+                {monthlyData.map((d, idx) => {
+                  const heightPct = Math.max(12, Math.min(100, Math.round((d.valuePkr / maxChartValue) * 100)));
+                  const isActive = hoveredMonth === idx;
+                  return (
+                    <button
+                      type="button"
+                      key={d.month}
+                      onMouseEnter={() => setHoveredMonth(idx)}
+                      onMouseLeave={() => setHoveredMonth(null)}
+                      onClick={() => setHoveredMonth(hoveredMonth === idx ? null : idx)}
+                      className="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer focus:outline-none"
+                    >
+                      <span className="text-[10px] font-semibold text-charcoal/70 mb-1.5 tabular-nums">
+                        {(d.valuePkr / 1000000).toFixed(1)}M
+                      </span>
+                      <div
+                        style={{ height: `${heightPct}%` }}
+                        className={`w-full max-w-[44px] rounded-t-xl transition-all duration-300 ${
+                          isActive
+                            ? 'bg-limeElectric shadow-sm ring-2 ring-forest/20'
+                            : idx === monthlyData.length - 1
+                            ? 'bg-emeraldRich'
+                            : 'bg-forest/80 group-hover:bg-emeraldRich'
+                        }`}
+                      />
+                      <span className="text-xs font-semibold text-forest mt-2">{d.month}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5">
+                <p className="text-xs font-semibold text-charcoal/70 mb-2.5">Current Stock Value Split by Category</p>
+                {categorySummary.length === 0 ? (
+                  <p className="text-xs text-charcoal/55">No active stock listed for this farmer account yet.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {categorySummary.map((item) => (
+                      <div key={item.category} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="font-semibold text-forest">{item.category}</span>
+                          <span className="text-charcoal/75 tabular-nums">{formatPKR(item.value)} ({item.pct}%)</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-sageSoft overflow-hidden">
+                          <div className="h-full rounded-full bg-emeraldRich" style={{ width: `${item.pct}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl bg-white/85 border border-forest/10 p-6 shadow-card flex flex-col">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h2 className="font-display font-bold text-lg text-forest">Recent Buyer Activity</h2>
+                  <p className="text-xs text-charcoal/65">Accept or decline incoming purchase offers</p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-sageSoft text-forest text-xs font-bold">
+                  {farmerOffers.length} Offers
+                </span>
+              </div>
+
+              <div className="space-y-3 flex-1 overflow-y-auto max-h-[380px] pr-1">
+                {farmerOffers.length === 0 ? (
+                  <div className="rounded-xl bg-cream p-6 text-center border border-forest/10">
+                    <p className="text-sm font-semibold text-forest">No offers received yet</p>
+                    <p className="text-xs text-charcoal/65 mt-1">
+                      Submit a test offer from the Marketplace or Buyer Portal to see live activity here.
+                    </p>
+                  </div>
+                ) : (
+                  farmerOffers.map((offer) => {
+                    const crop = crops.find((c) => c.id === offer.cropId);
+                    const totalOffer = Number(offer.quantity) * Number(offer.offeredPricePerUnit);
+                    return (
+                      <div key={offer.id} className="rounded-xl bg-cream border border-forest/10 p-4">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="font-display font-bold text-sm text-forest">{offer.buyerName}</p>
+                            <p className="text-[11px] text-charcoal/65">{offer.buyerCompany} • {offer.buyerCity}</p>
+                          </div>
+                          <StatusBadge status={offer.status} />
+                        </div>
+
+                        <p className="text-xs font-semibold text-emeraldRich mt-2">
+                          Lot: {crop ? crop.name : 'Removed Listing'}
+                        </p>
+
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs bg-white/75 rounded-lg px-3 py-2 border border-forest/5">
+                          <span className="tabular-nums">
+                            <strong>{offer.quantity} {offer.unit}</strong> @ {formatPKR(offer.offeredPricePerUnit)}
+                          </span>
+                          <span className="font-bold text-forest tabular-nums">Total: {formatPKR(totalOffer)}</span>
+                        </div>
+
+                        {offer.notes && (
+                          <p className="text-[11px] text-charcoal/70 mt-2 italic">"{offer.notes}"</p>
+                        )}
+
+                        {offer.status === 'pending' && (
+                          <div className="mt-3 flex items-center gap-2">
+                            <button
+                              onClick={() => onUpdateOfferStatus(offer.id, 'accepted')}
+                              className="flex-1 py-1.5 px-3 rounded-lg bg-forest text-limeElectric text-xs font-bold hover:bg-emeraldRich transition"
+                            >
+                              Accept Offer
+                            </button>
+                            <button
+                              onClick={() => onUpdateOfferStatus(offer.id, 'rejected')}
+                              className="flex-1 py-1.5 px-3 rounded-lg bg-white border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition"
+                            >
+                              Decline
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-white/85 border border-forest/10 p-6 shadow-card">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h2 className="font-display font-bold text-xl text-forest">Your Active Crop Inventory</h2>
+                <p className="text-xs text-charcoal/65">Edit pricing/quantities or remove completed lots. Updates reflect immediately in Marketplace.</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={onResetDemo}
+                  className="px-3.5 py-2 rounded-xl border border-forest/15 text-xs font-semibold text-charcoal/75 hover:bg-sageSoft transition"
+                >
+                  Reset Demo Data
+                </button>
+                <button
+                  onClick={onGoToList}
+                  className="px-4 py-2 rounded-xl bg-limeElectric text-forest text-xs font-bold hover:brightness-95 transition"
+                >
+                  + Add Crop
+                </button>
+              </div>
+            </div>
+
+            {farmerCrops.length === 0 ? (
+              <div className="rounded-2xl bg-cream p-10 text-center border border-forest/10">
+                <p className="font-display font-bold text-lg text-forest">No active crop listings for {currentFarmer.name}</p>
+                <p className="text-xs text-charcoal/70 mt-1">Click "+ Add Crop" to publish a new harvest lot.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-forest/10 text-[11px] uppercase tracking-wider text-charcoal/60">
+                      <th className="py-3 pr-4">Crop & Variety</th>
+                      <th className="py-3 px-3">Category</th>
+                      <th className="py-3 px-3">Location</th>
+                      <th className="py-3 px-3">Quantity</th>
+                      <th className="py-3 px-3">Asking Price</th>
+                      <th className="py-3 px-3">Grade</th>
+                      <th className="py-3 pl-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-forest/10 text-sm">
+                    {farmerCrops.map((crop) => (
+                      <tr key={crop.id} className="hover:bg-cream/70 transition">
+                        <td className="py-3.5 pr-4">
+                          <div className="flex items-center gap-3">
+                            <SmartImage
+                              src={crop.image}
+                              alt={crop.name}
+                              fallbackLabel={crop.category}
+                              className="w-11 h-11 rounded-xl object-cover shrink-0"
+                            />
+                            <div>
+                              <p className="font-display font-bold text-forest">{crop.name}</p>
+                              <p className="text-xs text-charcoal/60">Harvest: {crop.harvestDate}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3">
+                          <span className="px-2.5 py-1 rounded-full bg-sageSoft text-forest text-xs font-semibold">{crop.category}</span>
+                        </td>
+                        <td className="py-3.5 px-3 text-charcoal/80">{crop.city}</td>
+                        <td className="py-3.5 px-3 font-semibold tabular-nums">{Number(crop.quantity).toLocaleString('en-PK')} {crop.unit}</td>
+                        <td className="py-3.5 px-3 font-bold text-emeraldRich tabular-nums">
+                          {formatPKR(crop.pricePerUnit)}/{crop.unit === 'tonnes' ? 't' : 'kg'}
+                        </td>
+                        <td className="py-3.5 px-3 text-xs font-medium">{crop.quality}</td>
+                        <td className="py-3.5 pl-3 text-right">
+                          {confirmDeleteId === crop.id ? (
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                onClick={() => {
+                                  onDeleteCrop(crop.id);
+                                  setConfirmDeleteId(null);
+                                }}
+                                className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition"
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="px-2.5 py-1.5 rounded-lg bg-sageSoft text-forest text-xs font-semibold"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                onClick={() => onEditCrop(crop.id)}
+                                className="p-2 rounded-lg bg-sageSoft hover:bg-forest hover:text-limeElectric text-forest transition"
+                                title="Edit listing"
+                                aria-label="Edit listing"
+                              >
+                                <Icon name="edit" className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => setConfirmDeleteId(crop.id)}
+                                className="p-2 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-700 transition"
+                                title="Delete listing"
+                                aria-label="Delete listing"
+                              >
+                                <Icon name="trash" className="w-4 h-4" />
+                              </button>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function StatusBadge({ status }) {
+      if (status === 'accepted') {
+        return <span className="px-2.5 py-0.5 rounded-full bg-emeraldRich/15 text-emeraldRich text-[11px] font-bold uppercase">Accepted</span>;
+      }
+      if (status === 'rejected') {
+        return <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold uppercase">Rejected</span>;
+      }
+      return <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase">Pending</span>;
+    }
+
+    /* ============================================================
+       4. LIST YOUR CROP (CREATE & EDIT)
+    ============================================================ */
+    function ListCropView({ farmers, activeFarmerId, editingCrop, onCancelEdit, onSubmitCrop, onNotify }) {
+      const getBlankForm = () => ({
+        name: '',
+        category: 'Wheat',
+        farmerId: activeFarmerId,
+        quantity: '',
+        unit: 'tonnes',
+        pricePerUnit: '',
+        city: 'Multan',
+        harvestDate: new Date().toISOString().slice(0, 10),
+        quality: 'Grade A+',
+        description: '',
+        image: CROP_GALLERY_PRESETS.Wheat
+      });
+
+      const [form, setForm] = useState(() =>
+        editingCrop
+          ? {
+              name: editingCrop.name,
+              category: editingCrop.category,
+              farmerId: editingCrop.farmerId,
+              quantity: editingCrop.quantity,
+              unit: editingCrop.unit,
+              pricePerUnit: editingCrop.pricePerUnit,
+              city: editingCrop.city,
+              harvestDate: editingCrop.harvestDate,
+              quality: editingCrop.quality,
+              description: editingCrop.description,
+              image: editingCrop.image
+            }
+          : getBlankForm()
+      );
+      const [errors, setErrors] = useState({});
+      const [uploading, setUploading] = useState(false);
+
+      useEffect(() => {
+        if (editingCrop) {
+          setForm({
+            name: editingCrop.name,
+            category: editingCrop.category,
+            farmerId: editingCrop.farmerId,
+            quantity: editingCrop.quantity,
+            unit: editingCrop.unit,
+            pricePerUnit: editingCrop.pricePerUnit,
+            city: editingCrop.city,
+            harvestDate: editingCrop.harvestDate,
+            quality: editingCrop.quality,
+            description: editingCrop.description,
+            image: editingCrop.image
+          });
+        } else {
+          setForm(getBlankForm());
+        }
+        setErrors({});
+      }, [editingCrop, activeFarmerId]);
+
+      const handleCategoryChange = (newCat) => {
+        setForm((prev) => ({
+          ...prev,
+          category: newCat,
+          image: Object.values(CROP_GALLERY_PRESETS).includes(prev.image)
+            ? CROP_GALLERY_PRESETS[newCat]
+            : prev.image
+        }));
+      };
+
+      const handlePhotoUpload = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          onNotify('Invalid File', 'Please select a valid JPG or PNG crop image.', 'error');
+          return;
+        }
+        setUploading(true);
+        try {
+          const compressed = await compressImageFile(file);
+          setForm((prev) => ({ ...prev, image: compressed }));
+          onNotify('Photo Attached', 'Your crop image has been optimized and added to the listing preview.');
+        } catch {
+          onNotify('Upload Failed', 'Could not process image file.', 'error');
+        } finally {
+          setUploading(false);
+        }
+      };
+
+      const draftDescriptionHelper = () => {
+        const farmer = farmers.find((f) => f.id === form.farmerId) || farmers[0];
+        const cropLabel = form.name.trim() || `${form.category} Harvest Lot`;
+        const draft = `Clean, single-variety ${cropLabel} (${form.quality}) harvested on ${form.harvestDate} in ${form.city}. Sorted and packed cleanly by ${farmer.farmName}, dry-stored on elevated pallets and ready for buyer inspection or direct dispatch.`;
+        setForm((prev) => ({ ...prev, description: draft }));
+        onNotify('Description Drafted', 'Structured template filled—please verify details match your actual lot.');
+      };
+
+      const validate = () => {
+        const errs = {};
+        if (!form.name.trim() || form.name.trim().length < 3) errs.name = 'Enter a clear crop name & variety (min 3 characters).';
+        if (!form.quantity || Number(form.quantity) <= 0) errs.quantity = 'Quantity must be greater than 0.';
+        if (!form.pricePerUnit || Number(form.pricePerUnit) <= 0) errs.pricePerUnit = 'Enter asking price in PKR.';
+        if (!form.harvestDate) errs.harvestDate = 'Select harvest date.';
+        if (!form.description.trim() || form.description.trim().length < 15) {
+          errs.description = 'Add a helpful crop description (min 15 characters).';
+        }
+        setErrors(errs);
+        return Object.keys(errs).length === 0;
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!validate()) {
+          onNotify('Check Required Fields', 'Please fix the highlighted form inputs.', 'error');
+          return;
+        }
+        onSubmitCrop({
+          ...form,
+          name: form.name.trim(),
+          quantity: Number(form.quantity),
+          pricePerUnit: Number(form.pricePerUnit),
+          description: form.description.trim()
+        });
+      };
+
+      const selectedFarmer = farmers.find((f) => f.id === form.farmerId) || farmers[0];
+      const totalEstimatedVal = (Number(form.quantity) || 0) * (Number(form.pricePerUnit) || 0);
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-emeraldRich">
+                {editingCrop ? 'Update Existing Listing' : 'Farmer Publishing Studio'}
+              </span>
+              <h1 className="font-display font-extrabold text-3xl text-forest mt-1">
+                {editingCrop ? 'Edit Crop Listing' : 'List Your Crop on KisanLink'}
+              </h1>
+              <p className="text-sm text-charcoal/70 mt-1">
+                New listings publish immediately to the Marketplace and sync with your Farmer Dashboard.
+              </p>
+            </div>
+            {editingCrop && (
+              <button
+                onClick={onCancelEdit}
+                className="px-4 py-2.5 rounded-xl bg-sageSoft text-forest text-sm font-semibold self-start"
+              >
+                Cancel Edit
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <form onSubmit={handleSubmit} className="lg:col-span-7 rounded-3xl bg-white/85 border border-forest/10 p-6 sm:p-8 shadow-card space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Demo Farmer Account
+                  </label>
+                  <select
+                    value={form.farmerId}
+                    onChange={(e) => setForm({ ...form, farmerId: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  >
+                    {farmers.map((f) => (
+                      <option key={f.id} value={f.id}>{f.name} — {f.city}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Crop Name & Variety *
+                  </label>
+                  <input
+                    type="text"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="e.g., Super Kernel Basmati 515 or Akbar-19 Wheat"
+                    className="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  />
+                  {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Category *
+                  </label>
+                  <select
+                    value={form.category}
+                    onChange={(e) => handleCategoryChange(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  >
+                    {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    City / District *
+                  </label>
+                  <select
+                    value={form.city}
+                    onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  >
+                    {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Available Quantity *
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      min="1"
+                      step="any"
+                      value={form.quantity}
+                      onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+                      placeholder="e.g., 15"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                    />
+                    <select
+                      value={form.unit}
+                      onChange={(e) => setForm({ ...form, unit: e.target.value })}
+                      className="px-3 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                    >
+                      <option value="tonnes">tonnes</option>
+                      <option value="kg">kg</option>
+                    </select>
+                  </div>
+                  {errors.quantity && <p className="text-xs text-red-600 mt-1">{errors.quantity}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Price per {form.unit === 'tonnes' ? 'tonne' : 'kg'} (PKR) *
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="any"
+                    value={form.pricePerUnit}
+                    onChange={(e) => setForm({ ...form, pricePerUnit: e.target.value })}
+                    placeholder={form.unit === 'tonnes' ? 'e.g., 105000' : 'e.g., 115'}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  />
+                  {errors.pricePerUnit && <p className="text-xs text-red-600 mt-1">{errors.pricePerUnit}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Harvest Date *
+                  </label>
+                  <input
+                    type="date"
+                    value={form.harvestDate}
+                    onChange={(e) => setForm({ ...form, harvestDate: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  />
+                  {errors.harvestDate && <p className="text-xs text-red-600 mt-1">{errors.harvestDate}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Crop Quality Grade *
+                  </label>
+                  <select
+                    value={form.quality}
+                    onChange={(e) => setForm({ ...form, quality: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  >
+                    {GRADES.map((g) => <option key={g} value={g}>{g}</option>)}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-bold text-forest uppercase tracking-wider">
+                      Crop Description *
+                    </label>
+                    <button
+                      type="button"
+                      onClick={draftDescriptionHelper}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emeraldRich hover:text-forest"
+                    >
+                      <Icon name="sparkles" className="w-3.5 h-3.5" />
+                      <span>Auto-Draft Structured Description</span>
+                    </button>
+                  </div>
+                  <textarea
+                    rows="4"
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    placeholder="Describe grain cleanliness, storage conditions, bag weight, and loading availability..."
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  />
+                  {errors.description && <p className="text-xs text-red-600 mt-1">{errors.description}</p>}
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                    Crop Photo Upload (or Use Category Stock Photo)
+                  </label>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sageSoft hover:bg-sage/40 text-forest text-xs font-bold cursor-pointer transition">
+                      <Icon name="upload" className="w-4 h-4" />
+                      <span>{uploading ? 'Optimizing Image...' : 'Upload Photo from Device'}</span>
+                      <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setForm((prev) => ({ ...prev, image: CROP_GALLERY_PRESETS[prev.category] }))}
+                      className="px-3.5 py-2.5 rounded-xl border border-forest/15 text-xs font-semibold text-charcoal/75 hover:bg-cream"
+                    >
+                      Use Default {form.category} Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 flex items-center gap-3">
+                <button
+                  type="submit"
+                  className="flex-1 py-3.5 px-6 rounded-xl bg-forest text-limeElectric font-display font-bold text-sm hover:bg-emeraldRich transition shadow-card"
+                >
+                  {editingCrop ? 'Save Listing Changes' : 'Publish Crop Listing'}
+                </button>
+              </div>
+            </form>
+
+            <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+              <div className="rounded-2xl bg-forest text-cream p-5 shadow-card">
+                <p className="text-xs font-bold uppercase tracking-wider text-limeElectric">Live Marketplace Card Preview</p>
+                <p className="text-xs text-sage mt-1">
+                  Estimated Lot Gross Value:{' '}
+                  <strong className="text-cream tabular-nums">{formatPKR(totalEstimatedVal)}</strong>
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white/90 border border-forest/10 overflow-hidden shadow-card">
+                <div className="relative h-52 bg-forest/10">
+                  <SmartImage
+                    src={form.image}
+                    alt={form.name || form.category}
+                    fallbackLabel={form.category}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 flex gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full bg-forest text-limeElectric text-[11px] font-bold">
+                      {form.category}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-cream text-forest text-[11px] font-semibold">
+                      {form.quality}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display font-bold text-lg text-forest">
+                    {form.name || 'Your Crop Name Will Appear Here'}
+                  </h3>
+                  <p className="text-xs text-charcoal/65 mt-1">
+                    {selectedFarmer.name} • {form.city} • Harvest: {form.harvestDate}
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-3 p-3 rounded-xl bg-cream border border-forest/10">
+                    <div>
+                      <p className="text-[11px] text-charcoal/60">Quantity</p>
+                      <p className="font-bold text-sm text-forest tabular-nums">
+                        {form.quantity ? `${Number(form.quantity).toLocaleString('en-PK')} ${form.unit}` : `0 ${form.unit}`}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-charcoal/60">Asking Price</p>
+                      <p className="font-bold text-sm text-emeraldRich tabular-nums">
+                        {formatPKR(form.pricePerUnit || 0)}/{form.unit === 'tonnes' ? 't' : 'kg'}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-charcoal/75 mt-3 leading-relaxed">
+                    {form.description || 'Your listing description will appear here to help commercial buyers evaluate quality and storage.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       5. BUYER PORTAL
+    ============================================================ */
+    function BuyerPortalView({
+      crops,
+      offers,
+      farmers,
+      favourites,
+      activeTab,
+      onChangeTab,
+      onToggleFav,
+      onSelectCrop,
+      onSelectFarmer,
+      onWithdrawOffer,
+      onNavigate
+    }) {
+      const [offerFilter, setOfferFilter] = useState('all');
+      const [searchCity, setSearchCity] = useState('All');
+      const [searchCategory, setSearchCategory] = useState('All');
+      const [searchText, setSearchText] = useState('');
+
+      const getFarmer = (id) => farmers.find((f) => f.id === id) || farmers[0];
+
+      const filteredOffers = offers.filter((o) => offerFilter === 'all' || o.status === offerFilter);
+      const savedCrops = crops.filter((c) => favourites.includes(c.id));
+      const quickBrowseCrops = crops.filter((c) => {
+        const farmer = getFarmer(c.farmerId);
+        const matchCity = searchCity === 'All' || c.city === searchCity;
+        const matchCat = searchCategory === 'All' || c.category === searchCategory;
+        const q = searchText.trim().toLowerCase();
+        const matchQ =
+          !q ||
+          c.name.toLowerCase().includes(q) ||
+          c.category.toLowerCase().includes(q) ||
+          farmer.name.toLowerCase().includes(q);
+        return matchCity && matchCat && matchQ;
+      });
+
+      const pendingCount = offers.filter((o) => o.status === 'pending').length;
+      const acceptedCount = offers.filter((o) => o.status === 'accepted').length;
+      const rejectedCount = offers.filter((o) => o.status === 'rejected').length;
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="rounded-3xl bg-forest text-cream p-6 sm:p-8 shadow-elevated mb-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-limeElectric text-forest text-xs font-bold uppercase tracking-wider">
+                  Commercial Buyer Portal (Demo Workspace)
+                </span>
+                <h1 className="font-display font-extrabold text-3xl mt-3">
+                  Source Crops & Track Purchase Offers
+                </h1>
+                <p className="text-sm text-sage mt-1.5 max-w-2xl">
+                  Browse verified sample farm lots, inspect farmer profiles, submit purchase offers in PKR, and monitor real-time acceptances or rejections.
+                </p>
+              </div>
+              <div className="grid grid-cols-3 gap-3 shrink-0">
+                <div className="rounded-2xl bg-white/10 p-3.5 text-center border border-white/10">
+                  <p className="font-display font-extrabold text-2xl text-limeElectric tabular-nums">{pendingCount}</p>
+                  <p className="text-[11px] text-sage">Pending</p>
+                </div>
+                <div className="rounded-2xl bg-white/10 p-3.5 text-center border border-white/10">
+                  <p className="font-display font-extrabold text-2xl text-cream tabular-nums">{acceptedCount}</p>
+                  <p className="text-[11px] text-sage">Accepted</p>
+                </div>
+                <div className="rounded-2xl bg-white/10 p-3.5 text-center border border-white/10">
+                  <p className="font-display font-extrabold text-2xl text-cream tabular-nums">{rejectedCount}</p>
+                  <p className="text-[11px] text-sage">Rejected</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="inline-flex flex-wrap p-1.5 rounded-2xl bg-white/80 border border-forest/10 shadow-sm gap-1">
+              {[
+                { id: 'offers', label: `Submitted Offers (${offers.length})` },
+                { id: 'browse', label: `Browse Lots (${crops.length})` },
+                { id: 'saved', label: `Saved Crops (${savedCrops.length})` }
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => onChangeTab(t.id)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                    activeTab === t.id ? 'bg-forest text-limeElectric' : 'text-charcoal/75 hover:text-forest'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => onNavigate('marketplace')}
+              className="text-sm font-semibold text-emeraldRich hover:underline inline-flex items-center gap-1"
+            >
+              <span>Open Full Marketplace Filters</span>
+              <Icon name="arrowRight" className="w-4 h-4" />
+            </button>
+          </div>
+
+          {activeTab === 'offers' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {['all', 'pending', 'accepted', 'rejected'].map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => setOfferFilter(st)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold capitalize transition ${
+                      offerFilter === st
+                        ? 'bg-emeraldRich text-cream'
+                        : 'bg-white/80 text-forest border border-forest/10 hover:bg-sageSoft'
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+
+              {filteredOffers.length === 0 ? (
+                <div className="rounded-2xl bg-white/80 border border-forest/10 p-10 text-center">
+                  <p className="font-display font-bold text-lg text-forest">No offers in this status</p>
+                  <p className="text-xs text-charcoal/70 mt-1">Switch to "Browse Lots" and submit a purchase offer on any crop.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {filteredOffers.map((offer) => {
+                    const crop = crops.find((c) => c.id === offer.cropId);
+                    const farmer = getFarmer(offer.farmerId);
+                    const dealTotal = Number(offer.quantity) * Number(offer.offeredPricePerUnit);
+                    return (
+                      <div key={offer.id} className="rounded-2xl bg-white/85 border border-forest/10 p-5 shadow-card flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <span className="text-[11px] text-charcoal/60">Submitted {offer.createdAt}</span>
+                              <h3 className="font-display font-bold text-lg text-forest mt-0.5">
+                                {crop ? crop.name : 'Crop Listing'}
+                              </h3>
+                              <button
+                                onClick={() => onSelectFarmer(farmer.id)}
+                                className="text-xs text-emeraldRich font-semibold hover:underline mt-0.5"
+                              >
+                                Farmer: {farmer.name} ({farmer.city})
+                              </button>
+                            </div>
+                            <StatusBadge status={offer.status} />
+                          </div>
+
+                          <div className="mt-4 grid grid-cols-3 gap-2 p-3 rounded-xl bg-cream border border-forest/10 text-xs">
+                            <div>
+                              <p className="text-charcoal/60">Quantity</p>
+                              <p className="font-bold text-forest tabular-nums">{offer.quantity} {offer.unit}</p>
+                            </div>
+                            <div>
+                              <p className="text-charcoal/60">Offer Rate</p>
+                              <p className="font-bold text-emeraldRich tabular-nums">{formatPKR(offer.offeredPricePerUnit)}</p>
+                            </div>
+                            <div>
+                              <p className="text-charcoal/60">Total Value</p>
+                              <p className="font-bold text-forest tabular-nums">{formatPKR(dealTotal)}</p>
+                            </div>
+                          </div>
+
+                          <p className="text-xs text-charcoal/70 mt-3">
+                            <strong>Buyer:</strong> {offer.buyerName} ({offer.buyerCompany}) — Delivery to {offer.buyerCity}
+                          </p>
+                          {offer.notes && (
+                            <p className="text-xs text-charcoal/65 mt-1 italic">"{offer.notes}"</p>
+                          )}
+                        </div>
+
+                        <div className="mt-4 pt-3 border-t border-forest/10 flex items-center justify-between">
+                          {crop && (
+                            <button
+                              onClick={() => onSelectCrop(crop.id)}
+                              className="text-xs font-bold text-forest hover:text-emeraldRich"
+                            >
+                              Inspect Crop Lot
+                            </button>
+                          )}
+                          {offer.status === 'pending' && (
+                            <button
+                              onClick={() => onWithdrawOffer(offer.id)}
+                              className="text-xs font-semibold text-red-600 hover:underline"
+                            >
+                              Withdraw Offer
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'browse' && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white/80 p-4 rounded-2xl border border-forest/10">
+                <div className="sm:col-span-6 relative">
+                  <Icon name="search" className="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchText}
+                    onChange={(e) => setSearchText(e.target.value)}
+                    placeholder="Search crop, category, or farmer name..."
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={searchCategory}
+                  onChange={(e) => setSearchCategory(e.target.value)}
+                  className="sm:col-span-3 px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm"
+                >
+                  <option value="All">All Categories</option>
+                  {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+                <select
+                  value={searchCity}
+                  onChange={(e) => setSearchCity(e.target.value)}
+                  className="sm:col-span-3 px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm"
+                >
+                  <option value="All">All Cities</option>
+                  {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </div>
+
+              {quickBrowseCrops.length === 0 ? (
+                <div className="rounded-2xl bg-white/80 border border-forest/10 p-10 text-center">
+                  <p className="font-display font-bold text-lg text-forest">No matching lots found</p>
+                  <button
+                    onClick={() => { setSearchText(''); setSearchCategory('All'); setSearchCity('All'); }}
+                    className="mt-3 px-4 py-2 rounded-xl bg-forest text-limeElectric text-xs font-bold"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {quickBrowseCrops.map((crop) => (
+                    <CropCard
+                      key={crop.id}
+                      crop={crop}
+                      farmer={getFarmer(crop.farmerId)}
+                      isFav={favourites.includes(crop.id)}
+                      onToggleFav={() => onToggleFav(crop.id)}
+                      onSelectCrop={() => onSelectCrop(crop.id)}
+                      onSelectFarmer={() => onSelectFarmer(crop.farmerId)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'saved' && (
+            savedCrops.length === 0 ? (
+              <div className="rounded-2xl bg-white/80 border border-forest/10 p-10 text-center">
+                <p className="font-display font-bold text-lg text-forest">No saved crop lots yet</p>
+                <p className="text-xs text-charcoal/70 mt-1">Tap the heart icon on any marketplace listing to bookmark it here.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {savedCrops.map((crop) => (
+                  <CropCard
+                    key={crop.id}
+                    crop={crop}
+                    farmer={getFarmer(crop.farmerId)}
+                    isFav={true}
+                    onToggleFav={() => onToggleFav(crop.id)}
+                    onSelectCrop={() => onSelectCrop(crop.id)}
+                    onSelectFarmer={() => onSelectFarmer(crop.farmerId)}
+                  />
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      );
+    }
+
+    /* ============================================================
+       6. PRICE & TRANSPORT CALCULATOR
+    ============================================================ */
+    function PriceTransportCalculatorView({ crops, prefilledCropId, onClearPrefill }) {
+      const [quantity, setQuantity] = useState(10000);
+      const [unit, setUnit] = useState('kg');
+      const [pricePerKg, setPricePerKg] = useState(105);
+      const [transportCost, setTransportCost] = useState(42000);
+      const [otherExpenses, setOtherExpenses] = useState(14500);
+      const [selectedPresetCrop, setSelectedPresetCrop] = useState('');
+
+      const applyCropPreset = (cropId) => {
+        setSelectedPresetCrop(cropId);
+        const crop = crops.find((c) => c.id === cropId);
+        if (!crop) return;
+        const kgQty = getTotalKg(crop.quantity, crop.unit);
+        const perKg = getPerKgPrice(crop.pricePerUnit, crop.unit);
+        setUnit('kg');
+        setQuantity(kgQty);
+        setPricePerKg(Math.round(perKg));
+        setTransportCost(Math.round(kgQty * 4.2));
+        setOtherExpenses(Math.round(kgQty * 1.1));
+      };
+
+      useEffect(() => {
+        if (prefilledCropId) {
+          applyCropPreset(prefilledCropId);
+          onClearPrefill();
+        }
+      }, [prefilledCropId]);
+
+      const totalKg = unit === 'tonnes' ? Math.max(0, Number(quantity) || 0) * 1000 : Math.max(0, Number(quantity) || 0);
+      const grossValue = totalKg * Math.max(0, Number(pricePerKg) || 0);
+      const transport = Math.max(0, Number(transportCost) || 0);
+      const other = Math.max(0, Number(otherExpenses) || 0);
+      const totalDeductions = transport + other;
+      const netAmount = grossValue - totalDeductions;
+
+      const netPct = grossValue > 0 ? Math.max(0, Math.min(100, Math.round((netAmount / grossValue) * 100))) : 0;
+      const rawTransportPct = grossValue > 0 ? Math.max(0, Math.round((transport / grossValue) * 100)) : 0;
+      const transportPct = Math.min(100 - netPct, rawTransportPct);
+      const otherPct = grossValue > 0 ? Math.max(0, 100 - netPct - transportPct) : 0;
+
+      const effectiveNetPerKg = totalKg > 0 ? netAmount / totalKg : 0;
+      const effectiveNetPerMaund = effectiveNetPerKg * 40;
+
+      const routePresets = [
+        { label: 'Multan → Lahore (~340 km)', cost: 48000 },
+        { label: 'Sahiwal → Faisalabad (~110 km)', cost: 22000 },
+        { label: 'Bahawalpur → Multan (~95 km)', cost: 19500 },
+        { label: 'Local Mandi Delivery (<30 km)', cost: 9000 }
+      ];
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-emeraldRich">Farm-Gate Financial Tool</span>
+              <h1 className="font-display font-extrabold text-3xl text-forest mt-1">
+                Price & Transport Net Calculator
+              </h1>
+              <p className="text-sm text-charcoal/70 mt-1">
+                Estimate gross crop value, haulage freight, loading/mandi expenses, and your net farm-gate return in PKR.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 bg-white/85 border border-forest/15 rounded-xl px-3.5 py-2">
+              <span className="text-xs font-semibold text-charcoal/65">Pre-fill from Lot:</span>
+              <select
+                value={selectedPresetCrop}
+                onChange={(e) => applyCropPreset(e.target.value)}
+                className="bg-transparent text-xs sm:text-sm font-bold text-forest focus:outline-none max-w-[220px]"
+              >
+                <option value="">Choose marketplace lot...</option>
+                {crops.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name} ({c.city})</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-5 rounded-3xl bg-white/85 border border-forest/10 p-6 sm:p-7 shadow-card space-y-5">
+              <h2 className="font-display font-bold text-lg text-forest">1. Enter Lot & Logistics Inputs</h2>
+
+              <div>
+                <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                  Crop Quantity
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="number"
+                    min="0"
+                    value={quantity}
+                    onChange={(e) => setQuantity(e.target.value)}
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                  />
+                  <select
+                    value={unit}
+                    onChange={(e) => setUnit(e.target.value)}
+                    className="px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-bold"
+                  >
+                    <option value="kg">kg</option>
+                    <option value="tonnes">tonnes</option>
+                  </select>
+                </div>
+                <p className="text-[11px] text-charcoal/60 mt-1 tabular-nums">
+                  Total Weight: {totalKg.toLocaleString('en-PK')} kg ({(totalKg / 40).toFixed(1)} Maunds)
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                  Price per Kilogram (PKR/kg)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  value={pricePerKg}
+                  onChange={(e) => setPricePerKg(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                />
+                <p className="text-[11px] text-charcoal/60 mt-1 tabular-nums">
+                  Equivalent to {formatPKR((Number(pricePerKg) || 0) * 40)} per 40kg Maund
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                  Estimated Transport / Freight Cost (PKR)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  value={transportCost}
+                  onChange={(e) => setTransportCost(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                />
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {routePresets.map((rp) => (
+                    <button
+                      key={rp.label}
+                      type="button"
+                      onClick={() => setTransportCost(rp.cost)}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-sageSoft hover:bg-forest hover:text-limeElectric text-forest font-medium transition"
+                    >
+                      {rp.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-forest uppercase tracking-wider mb-1.5">
+                  Other Optional Expenses (Bags, Loading, Weighing — PKR)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  value={otherExpenses}
+                  onChange={(e) => setOtherExpenses(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-emeraldRich"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-2xl bg-white/85 border border-forest/10 p-5 shadow-card">
+                  <p className="text-xs text-charcoal/65">Gross Crop Value</p>
+                  <p className="font-display font-extrabold text-2xl text-forest mt-1.5 tabular-nums">
+                    {formatPKR(grossValue)}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-white/85 border border-forest/10 p-5 shadow-card">
+                  <p className="text-xs text-charcoal/65">Transport & Expenses</p>
+                  <p className="font-display font-extrabold text-2xl text-amber-700 mt-1.5 tabular-nums">
+                    - {formatPKR(totalDeductions)}
+                  </p>
+                  <p className="text-[11px] text-charcoal/60 mt-1 tabular-nums">
+                    Freight: {formatPKR(transport)}
+                  </p>
+                </div>
+
+                <div className={`rounded-2xl p-5 shadow-elevated ${netAmount >= 0 ? 'bg-forest text-cream' : 'bg-red-950 text-cream'}`}>
+                  <p className="text-xs text-sage">Estimated Net Amount</p>
+                  <p className="font-display font-extrabold text-2xl text-limeElectric mt-1.5 tabular-nums">
+                    {formatPKR(netAmount)}
+                  </p>
+                  <p className="text-[11px] text-cream/80 mt-1 tabular-nums">
+                    Net Margin: {netPct}%
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-3xl bg-white/85 border border-forest/10 p-6 sm:p-7 shadow-card">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                  <div>
+                    <h2 className="font-display font-bold text-lg text-forest">Visual Cost & Proceeds Breakdown</h2>
+                    <p className="text-xs text-charcoal/65">Sample calculation based on your entered figures</p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-sageSoft text-forest text-xs font-bold tabular-nums">
+                    Net Rate: PKR {effectiveNetPerKg.toFixed(1)}/kg
+                  </span>
+                </div>
+
+                <div className="h-7 rounded-full overflow-hidden flex bg-sageSoft border border-forest/10 mb-6">
+                  <div
+                    style={{ width: `${netPct}%` }}
+                    className="bg-emeraldRich h-full transition-all duration-300"
+                    title={`Net Proceeds: ${netPct}%`}
+                  />
+                  <div
+                    style={{ width: `${transportPct}%` }}
+                    className="bg-limeElectric h-full transition-all duration-300"
+                    title={`Transport: ${transportPct}%`}
+                  />
+                  <div
+                    style={{ width: `${otherPct}%` }}
+                    className="bg-forest h-full transition-all duration-300"
+                    title={`Other Expenses: ${otherPct}%`}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                  <div className="relative flex items-center justify-center">
+                    <svg viewBox="0 0 160 160" className="w-44 h-44 -rotate-90">
+                      <circle cx="80" cy="80" r="60" fill="none" stroke="#E7ECE3" strokeWidth="20" />
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r="60"
+                        fill="none"
+                        stroke="#176B45"
+                        strokeWidth="20"
+                        strokeDasharray={`${(netPct / 100) * 377} 377`}
+                      />
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r="60"
+                        fill="none"
+                        stroke="#C5F36A"
+                        strokeWidth="20"
+                        strokeDasharray={`${(transportPct / 100) * 377} 377`}
+                        strokeDashoffset={`-${(netPct / 100) * 377}`}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                      <p className="text-[11px] font-semibold text-charcoal/60">Net Share</p>
+                      <p className="font-display font-extrabold text-2xl text-forest tabular-nums">{netPct}%</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-cream">
+                      <span className="flex items-center gap-2 font-medium">
+                        <span className="w-3 h-3 rounded-full bg-emeraldRich" />
+                        Net Farmer Proceeds
+                      </span>
+                      <span className="font-bold text-forest tabular-nums">{formatPKR(netAmount)}</span>
+                    </div>
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-cream">
+                      <span className="flex items-center gap-2 font-medium">
+                        <span className="w-3 h-3 rounded-full bg-limeElectric border border-forest/20" />
+                        Transport Expense
+                      </span>
+                      <span className="font-bold text-forest tabular-nums">{formatPKR(transport)}</span>
+                    </div>
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-cream">
+                      <span className="flex items-center gap-2 font-medium">
+                        <span className="w-3 h-3 rounded-full bg-forest" />
+                        Other Expenses
+                      </span>
+                      <span className="font-bold text-forest tabular-nums">{formatPKR(other)}</span>
+                    </div>
+                    <div className="pt-2 border-t border-forest/10 flex justify-between text-xs text-charcoal/75">
+                      <span>Effective Net per 40kg Maund:</span>
+                      <strong className="text-emeraldRich tabular-nums">{formatPKR(effectiveNetPerMaund)}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       7. AI AGRICULTURE ASSISTANT (GEMINI + BILINGUAL FALLBACK)
+    ============================================================ */
+    function AiAssistantView({ onNotify }) {
+      const [lang, setLang] = useState('en');
+      const [apiKey, setApiKey] = useState(() => loadStorage('kisanlink_gemini_key', ''));
+      const [showKeyBox, setShowKeyBox] = useState(false);
+      const [input, setInput] = useState('');
+      const [loading, setLoading] = useState(false);
+      const [messages, setMessages] = useState([
+        {
+          id: 'm1',
+          role: 'assistant',
+          mode: 'Sample Demo Mode',
+          lang: 'en',
+          text: `Welcome to KisanLink AI Assistant. I can help you draft professional crop descriptions, organize listing details, understand Pakistani mandi terms (Maund, F.A.Q., moisture grading), and learn general post-harvest storage hygiene in English or Urdu.\n\nGuardrail Notice: I do not invent live market prices or guarantee crop disease diagnoses.`
+        }
+      ]);
+
+      const endRef = useRef(null);
+      useEffect(() => {
+        endRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, [messages, loading]);
+
+      const handleLangSwitch = (nextLang) => {
+        setLang(nextLang);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `sys_${Date.now()}`,
+            role: 'assistant',
+            mode: apiKey ? 'Gemini Ready' : 'Sample Demo Mode',
+            lang: nextLang,
+            text:
+              nextLang === 'ur'
+                ? 'زبان اردو میں تبدیل کر دی گئی ہے۔ اب آپ فصل کی تفصیل لکھنے، منڈی کی اصطلاحات سمجھنے یا کٹائی کے بعد ذخیرہ اندوزی کے اصولوں کے بارے میں سوال پوچھ سکتے ہیں۔'
+                : 'Language switched to English. Ask me to draft a crop description, explain agricultural marketplace terms, or share general post-harvest storage practices.'
+          }
+        ]);
+      };
+
+      const saveKey = (val) => {
+        setApiKey(val);
+        saveStorage('kisanlink_gemini_key', val);
+        onNotify(val ? 'Gemini Key Saved Locally' : 'Switched to Offline Demo Mode', val ? 'Live Gemini generation enabled in your browser.' : '');
+      };
+
+      const quickPrompts = lang === 'ur'
+        ? [
+            'گندم کی فروخت کے لیے پیشہ ورانہ تفصیل لکھنے میں مدد کریں',
+            'من (Maund) اور گریڈ A معیار کی اصطلاحات آسان اردو میں سمجھائیں',
+            'کٹائی کے بعد چاول اور گندم کو محفوظ ذخیرہ کرنے کے بنیادی طریقے بتائیں',
+            'فصل کی فہرست (Listing) کو منظم کرنے کی چیک لسٹ دیں'
+          ]
+        : [
+            'Write a professional listing description for Basmati rice in Lahore',
+            'Explain Pakistani agricultural marketplace terms like Maund and F.A.Q.',
+            'How should I organize my crop listing details before publishing?',
+            'Explain basic post-harvest storage practices for wheat and grains'
+          ];
+
+      const sendPrompt = async (customText) => {
+        const promptText = (customText ?? input).trim();
+        if (!promptText || loading) return;
+        setInput('');
+
+        const userMsg = {
+          id: `u_${Date.now()}`,
+          role: 'user',
+          lang,
+          text: promptText
+        };
+        setMessages((prev) => [...prev, userMsg]);
+        setLoading(true);
+
+        if (apiKey.trim()) {
+          try {
+            const resp = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey.trim())}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  systemInstruction: {
+                    parts: [{ text: `${AI_SYSTEM_GUARDRAILS}\nCurrent requested language: ${lang === 'ur' ? 'Urdu (اردو)' : 'English'}.` }]
+                  },
+                  contents: [{ role: 'user', parts: [{ text: promptText }] }]
+                })
+              }
+            );
+            if (!resp.ok) {
+              throw new Error(`HTTP ${resp.status}`);
+            }
+            const data = await resp.json();
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!replyText) throw new Error('Empty Gemini response');
+
+            setMessages((prev) => [
+              ...prev,
+              { id: `a_${Date.now()}`, role: 'assistant', mode: 'Gemini Live', lang, text: replyText }
+            ]);
+            setLoading(false);
+            return;
+          } catch (err) {
+            onNotify(
+              'Gemini API Unavailable — Fallback Active',
+              `Live API returned (${err.message}). Showing sample offline guidance instead.`,
+              'error'
+            );
+            const fallbackText = buildFallbackAiReply(promptText, lang);
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: `a_${Date.now()}`,
+                role: 'assistant',
+                mode: 'Sample Fallback (API Unavailable)',
+                lang,
+                text: fallbackText
+              }
+            ]);
+            setLoading(false);
+            return;
+          }
+        }
+
+        setTimeout(() => {
+          const fallbackText = buildFallbackAiReply(promptText, lang);
+          setMessages((prev) => [
+            ...prev,
+            { id: `a_${Date.now()}`, role: 'assistant', mode: 'Sample Demo Response', lang, text: fallbackText }
+          ]);
+          setLoading(false);
+        }, 420);
+      };
+
+      return (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldRich">
+                <Icon name="sparkles" className="w-3.5 h-3.5" />
+                Powered by Gemini + Offline Demo Fallback
+              </span>
+              <h1 className="font-display font-extrabold text-3xl text-forest mt-1">
+                KisanLink AI Agriculture Assistant
+              </h1>
+              <p className="text-sm text-charcoal/70 mt-1">
+                Listing copywriter, mandi terminology guide, and post-harvest storage assistant in English & اردو.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center p-1 rounded-xl bg-white/85 border border-forest/15">
+                <button
+                  onClick={() => handleLangSwitch('en')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    lang === 'en' ? 'bg-forest text-limeElectric' : 'text-forest'
+                  }`}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => handleLangSwitch('ur')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold font-urdu transition ${
+                    lang === 'ur' ? 'bg-forest text-limeElectric' : 'text-forest'
+                  }`}
+                >
+                  اردو
+                </button>
+              </div>
+
+              <button
+                onClick={() => setShowKeyBox(!showKeyBox)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sageSoft hover:bg-sage/40 text-forest text-xs font-bold transition"
+              >
+                <Icon name="key" className="w-3.5 h-3.5" />
+                <span>{apiKey ? 'Gemini Key Active' : 'Connect Gemini Key (Optional)'}</span>
+              </button>
+            </div>
+          </div>
+
+          {showKeyBox && (
+            <div className="mb-5 rounded-2xl bg-white/90 border border-forest/15 p-4 shadow-card animate-fade-up">
+              <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <input
+                  type="password"
+                  value={apiKey}
+                  onChange={(e) => saveKey(e.target.value)}
+                  placeholder="Optional: Paste Google Gemini API Key (AIza...) for live generation"
+                  className="flex-1 w-full px-3.5 py-2 rounded-xl bg-cream border border-forest/15 text-xs focus:outline-none"
+                />
+                <button
+                  onClick={() => setShowKeyBox(false)}
+                  className="px-4 py-2 rounded-xl bg-forest text-limeElectric text-xs font-bold"
+                >
+                  Done
+                </button>
+              </div>
+              <p className="text-[11px] text-charcoal/65 mt-2">
+                Stored only in your browser localStorage. Without a key, KisanLink smoothly runs clearly labelled Sample Demo Responses.
+              </p>
+            </div>
+          )}
+
+          <div className="mb-5 rounded-2xl bg-forest text-cream px-4 py-3 flex items-start gap-3 text-xs">
+            <Icon name="shield" className="w-4 h-4 text-limeElectric shrink-0 mt-0.5" />
+            <p className="text-cream/90 leading-relaxed">
+              <strong>Responsible AI Guardrails:</strong> This assistant does <strong>not</strong> invent live mandi market prices, guarantee crop disease diagnoses, or state unverified agricultural advice as fact. For live rates check local market committees, and for plant health consult certified Agriculture Extension officers.
+            </p>
+          </div>
+
+          <div className="rounded-3xl bg-white/85 border border-forest/10 shadow-elevated overflow-hidden flex flex-col">
+            <div className="p-4 bg-sageSoft/50 border-b border-forest/10">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-2">
+                {lang === 'ur' ? 'فوری سوالات (Quick Prompts)' : 'Quick Guidance Prompts'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {quickPrompts.map((qp, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => sendPrompt(qp)}
+                    dir={lang === 'ur' ? 'rtl' : 'ltr'}
+                    className={`px-3 py-1.5 rounded-xl bg-white border border-forest/10 hover:border-emeraldRich text-xs font-medium text-forest transition ${
+                      lang === 'ur' ? 'font-urdu' : ''
+                    }`}
+                  >
+                    {qp}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-5 space-y-4 h-[400px] overflow-y-auto bg-cream/40">
+              {messages.map((m) => {
+                const isUser = m.role === 'user';
+                const isRtl = m.lang === 'ur';
+                return (
+                  <div key={m.id} className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
+                    <div
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
+                        isRtl ? 'font-urdu text-right' : ''
+                      } ${
+                        isUser
+                          ? 'bg-forest text-cream rounded-br-sm'
+                          : 'bg-white border border-forest/10 text-charcoal rounded-bl-sm shadow-sm'
+                      }`}
+                    >
+                      {!isUser && m.mode && (
+                        <div className="mb-1.5 flex items-center gap-1.5" dir="ltr">
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sageSoft text-forest">
+                            {m.mode}
+                          </span>
+                        </div>
+                      )}
+                      {m.text}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {loading && (
+                <div className="flex justify-start">
+                  <div className="rounded-2xl bg-white border border-forest/10 px-4 py-3 text-xs text-charcoal/70 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emeraldRich animate-bounce" />
+                    <span>Preparing structured response...</span>
+                  </div>
+                </div>
+              )}
+              <div ref={endRef} />
+            </div>
+
+            <form
+              onSubmit={(e) => { e.preventDefault(); sendPrompt(); }}
+              className="p-4 bg-white border-t border-forest/10 flex gap-2.5"
+            >
+              <input
+                type="text"
+                dir={lang === 'ur' ? 'rtl' : 'ltr'}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={
+                  lang === 'ur'
+                    ? 'اپنا سوال اردو یا انگریزی میں لکھیں...'
+                    : 'Ask about crop descriptions, marketplace terms, or post-harvest storage...'
+                }
+                className={`flex-1 px-4 py-3 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldRich ${
+                  lang === 'ur' ? 'font-urdu' : ''
+                }`}
+              />
+              <button
+                type="submit"
+                disabled={loading || !input.trim()}
+                className="px-5 py-3 rounded-xl bg-forest text-limeElectric font-bold text-sm hover:bg-emeraldRich disabled:opacity-50 transition inline-flex items-center gap-2"
+              >
+                <Icon name="send" className="w-4 h-4" />
+                <span className="hidden sm:inline">Send</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       8. CROP DETAIL & BUYER OFFER MODAL
+    ============================================================ */
+    function CropDetailModal({
+      crop,
+      farmer,
+      isFav,
+      onToggleFav,
+      onClose,
+      onOpenFarmer,
+      onOpenCalculator,
+      onSubmitOffer
+    }) {
+      const [offerForm, setOfferForm] = useState({
+        buyerName: 'Hamza Alvi',
+        buyerCompany: 'Crescent Grain Mills (Demo Buyer)',
+        buyerCity: 'Lahore',
+        quantity: Math.min(crop.quantity, crop.unit === 'tonnes' ? 5 : 500),
+        offeredPricePerUnit: crop.pricePerUnit,
+        notes: ''
+      });
+      const [error, setError] = useState('');
+
+      const handleOffer = (e) => {
+        e.preventDefault();
+        const qty = Number(offerForm.quantity);
+        const price = Number(offerForm.offeredPricePerUnit);
+        if (!offerForm.buyerName.trim() || qty <= 0 || price <= 0) {
+          setError('Please enter valid buyer name, quantity, and offer price in PKR.');
+          return;
+        }
+        if (qty > Number(crop.quantity)) {
+          setError(`Requested quantity cannot exceed available lot quantity (${crop.quantity} ${crop.unit}).`);
+          return;
+        }
+        setError('');
+        onSubmitOffer({
+          cropId: crop.id,
+          farmerId: crop.farmerId,
+          buyerName: offerForm.buyerName.trim(),
+          buyerCompany: offerForm.buyerCompany.trim() || 'Demo Commercial Buyer',
+          buyerCity: offerForm.buyerCity,
+          quantity: qty,
+          unit: crop.unit,
+          offeredPricePerUnit: price,
+          notes: offerForm.notes.trim()
+        });
+        onClose();
+      };
+
+      const totalDeal = (Number(offerForm.quantity) || 0) * (Number(offerForm.offeredPricePerUnit) || 0);
+
+      return (
+        <div className="fixed inset-0 z-50 bg-forest/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-cream rounded-3xl max-w-4xl w-full shadow-elevated border border-forest/15 overflow-hidden my-4 sm:my-6 animate-fade-up">
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              <div className="md:col-span-6 bg-white p-6 flex flex-col justify-between">
+                <div>
+                  <div className="relative h-56 rounded-2xl overflow-hidden mb-5">
+                    <SmartImage
+                      src={crop.image}
+                      alt={crop.name}
+                      fallbackLabel={crop.category}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-3 left-3 flex gap-1.5">
+                      <span className="px-2.5 py-1 rounded-full bg-forest text-limeElectric text-xs font-bold">{crop.category}</span>
+                      <span className="px-2.5 py-1 rounded-full bg-cream text-forest text-xs font-semibold">{crop.quality}</span>
+                    </div>
+                  </div>
+
+                  <h2 className="font-display font-extrabold text-2xl text-forest">{crop.name}</h2>
+                  <p className="text-xs text-charcoal/65 mt-1">
+                    {crop.city} • Harvested {crop.harvestDate} • Sample Demo Listing
+                  </p>
+
+                  <p className="text-sm text-charcoal/85 mt-4 leading-relaxed">{crop.description}</p>
+
+                  <div className="mt-5 grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-cream border border-forest/10">
+                    <div>
+                      <p className="text-[11px] text-charcoal/60">Available Quantity</p>
+                      <p className="font-display font-bold text-base text-forest tabular-nums">
+                        {Number(crop.quantity).toLocaleString('en-PK')} {crop.unit}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-charcoal/60">Asking Rate</p>
+                      <p className="font-display font-bold text-base text-emeraldRich tabular-nums">
+                        {formatPKR(crop.pricePerUnit)}/{crop.unit === 'tonnes' ? 't' : 'kg'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-forest/10 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    onClick={() => onOpenFarmer(farmer.id)}
+                    className="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-emeraldRich"
+                  >
+                    <Icon name="user" className="w-4 h-4 text-emeraldRich" />
+                    <span>{farmer.name} (View Profile)</span>
+                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => onOpenCalculator(crop.id)}
+                      className="px-3 py-1.5 rounded-lg bg-sageSoft text-forest text-xs font-bold hover:bg-sage/40 transition"
+                    >
+                      Calculate Transport
+                    </button>
+                    <button
+                      onClick={onToggleFav}
+                      className={`p-2 rounded-lg border ${isFav ? 'bg-forest text-limeElectric border-forest' : 'bg-white border-forest/15 text-forest'}`}
+                      aria-label="Toggle favourite"
+                    >
+                      <Icon name={isFav ? 'heartFill' : 'heart'} className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="md:col-span-6 p-6 bg-cream flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emeraldRich">Direct Purchase Inquiry</span>
+                      <h3 className="font-display font-bold text-xl text-forest">Send Buyer Offer</h3>
+                    </div>
+                    <button
+                      onClick={onClose}
+                      className="p-2 rounded-xl bg-white hover:bg-sageSoft text-forest transition"
+                      aria-label="Close modal"
+                    >
+                      <Icon name="x" className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <form onSubmit={handleOffer} className="space-y-3.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-bold text-forest uppercase mb-1">Your Name *</label>
+                        <input
+                          type="text"
+                          value={offerForm.buyerName}
+                          onChange={(e) => setOfferForm({ ...offerForm, buyerName: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-forest uppercase mb-1">Delivery City</label>
+                        <select
+                          value={offerForm.buyerCity}
+                          onChange={(e) => setOfferForm({ ...offerForm, buyerCity: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm"
+                        >
+                          {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-forest uppercase mb-1">Company / Mill Name</label>
+                      <input
+                        type="text"
+                        value={offerForm.buyerCompany}
+                        onChange={(e) => setOfferForm({ ...offerForm, buyerCompany: e.target.value })}
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[11px] font-bold text-forest uppercase mb-1">
+                          Quantity ({crop.unit}) *
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          max={crop.quantity}
+                          step="any"
+                          value={offerForm.quantity}
+                          onChange={(e) => setOfferForm({ ...offerForm, quantity: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm font-semibold tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-forest uppercase mb-1">
+                          Offer PKR / {crop.unit === 'tonnes' ? 't' : 'kg'} *
+                        </label>
+                        <input
+                          type="number"
+                          min="1"
+                          step="any"
+                          value={offerForm.offeredPricePerUnit}
+                          onChange={(e) => setOfferForm({ ...offerForm, offeredPricePerUnit: e.target.value })}
+                          className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm font-semibold tabular-nums"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-bold text-forest uppercase mb-1">Logistics / Payment Notes</label>
+                      <textarea
+                        rows="2"
+                        value={offerForm.notes}
+                        onChange={(e) => setOfferForm({ ...offerForm, notes: e.target.value })}
+                        placeholder="e.g., Own truck pickup, moisture check on loading..."
+                        className="w-full px-3 py-2 rounded-xl bg-white border border-forest/15 text-sm"
+                      />
+                    </div>
+
+                    {error && <p className="text-xs text-red-600">{error}</p>}
+
+                    <div className="p-3.5 rounded-xl bg-forest text-cream flex items-center justify-between">
+                      <span className="text-xs text-sage">Estimated Offer Total</span>
+                      <span className="font-display font-extrabold text-lg text-limeElectric tabular-nums">
+                        {formatPKR(totalDeal)}
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3 rounded-xl bg-emeraldRich hover:bg-forest text-cream font-display font-bold text-sm transition shadow-card"
+                    >
+                      Submit Purchase Offer
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       9. FARMER PROFILE MODAL
+    ============================================================ */
+    function FarmerProfileModal({ farmer, farmerCrops, farmerInquiries, onClose, onSelectCrop, onSendInquiry }) {
+      const [senderName, setSenderName] = useState('');
+      const [message, setMessage] = useState('');
+      const [err, setErr] = useState('');
+
+      const submitInquiry = (e) => {
+        e.preventDefault();
+        if (!senderName.trim() || !message.trim()) {
+          setErr('Please enter your name and inquiry message.');
+          return;
+        }
+        setErr('');
+        onSendInquiry({ senderName: senderName.trim(), message: message.trim() });
+        setSenderName('');
+        setMessage('');
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-forest/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-cream rounded-3xl max-w-4xl w-full shadow-elevated border border-forest/15 overflow-hidden my-4 sm:my-6 animate-fade-up">
+            <div className="bg-forest text-cream p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <SmartImage
+                  src={farmer.avatar}
+                  alt={farmer.name}
+                  fallbackLabel={farmer.name}
+                  className="w-20 h-20 rounded-2xl object-cover border-2 border-limeElectric shrink-0"
+                />
+                <div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-limeElectric text-forest text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                    Fictional Demo Farmer Profile
+                  </span>
+                  <h2 className="font-display font-extrabold text-2xl text-cream">{farmer.name}</h2>
+                  <p className="text-xs text-sage flex items-center gap-1.5 mt-0.5">
+                    <Icon name="mapPin" className="w-3.5 h-3.5 text-limeElectric" />
+                    <span>{farmer.tehsil} • {farmer.farmName}</span>
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={onClose}
+                className="self-start sm:self-center p-2 rounded-xl bg-white/10 hover:bg-white/20 text-cream"
+                aria-label="Close farmer profile"
+              >
+                <Icon name="x" className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="rounded-xl bg-white p-3.5 border border-forest/10">
+                  <p className="text-[11px] text-charcoal/60">Farm Size</p>
+                  <p className="font-display font-bold text-sm text-forest mt-0.5">{farmer.acreage}</p>
+                </div>
+                <div className="rounded-xl bg-white p-3.5 border border-forest/10">
+                  <p className="text-[11px] text-charcoal/60">Experience</p>
+                  <p className="font-display font-bold text-sm text-forest mt-0.5">{farmer.experience}</p>
+                </div>
+                <div className="rounded-xl bg-white p-3.5 border border-forest/10 col-span-2">
+                  <p className="text-[11px] text-charcoal/60">Irrigation Setup</p>
+                  <p className="font-display font-bold text-sm text-forest mt-0.5">{farmer.irrigation}</p>
+                </div>
+              </div>
+
+              <p className="text-sm text-charcoal/85 leading-relaxed bg-white/75 p-4 rounded-2xl border border-forest/10">
+                {farmer.bio}
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="font-display font-bold text-base text-forest mb-3">
+                    Active Listings ({farmerCrops.length})
+                  </h3>
+                  <div className="space-y-2.5">
+                    {farmerCrops.length === 0 ? (
+                      <p className="text-xs text-charcoal/60">No active listings currently.</p>
+                    ) : (
+                      farmerCrops.map((c) => (
+                        <button
+                          key={c.id}
+                          onClick={() => onSelectCrop(c.id)}
+                          className="w-full text-left p-3.5 rounded-xl bg-white border border-forest/10 hover:border-emeraldRich transition flex items-center justify-between gap-3"
+                        >
+                          <div>
+                            <p className="font-bold text-sm text-forest">{c.name}</p>
+                            <p className="text-xs text-charcoal/65">{c.quantity} {c.unit} • {c.quality}</p>
+                          </div>
+                          <span className="font-bold text-xs text-emeraldRich tabular-nums shrink-0">
+                            {formatPKR(c.pricePerUnit)}/{c.unit === 'tonnes' ? 't' : 'kg'}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-display font-bold text-base text-forest mb-3">
+                    Previous Completed Sales (Sample History)
+                  </h3>
+                  <div className="space-y-2.5">
+                    {farmer.previousSales.map((ps) => (
+                      <div key={ps.id} className="p-3.5 rounded-xl bg-white border border-forest/10">
+                        <div className="flex justify-between items-start gap-2">
+                          <p className="font-bold text-sm text-forest">{ps.crop}</p>
+                          <span className="text-xs font-bold text-emeraldRich tabular-nums">{formatPKR(ps.totalPkr)}</span>
+                        </div>
+                        <p className="text-xs text-charcoal/65 mt-1">
+                          {ps.quantity} • Sold to {ps.buyer} • {ps.date}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white p-5 border border-forest/10">
+                <h3 className="font-display font-bold text-base text-forest mb-3">
+                  Contact / Send Direct Inquiry
+                </h3>
+                <form onSubmit={submitInquiry} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      value={senderName}
+                      onChange={(e) => setSenderName(e.target.value)}
+                      placeholder="Your Name / Organization"
+                      className="px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm"
+                    />
+                    <input
+                      type="text"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Ask about bulk availability, grading, or pickup..."
+                      className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm"
+                    />
+                  </div>
+                  {err && <p className="text-xs text-red-600">{err}</p>}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] text-charcoal/60">Persisted demo inquiry log ({farmerInquiries.length} sent)</span>
+                    <button
+                      type="submit"
+                      className="px-5 py-2 rounded-xl bg-forest text-limeElectric text-xs font-bold hover:bg-emeraldRich transition"
+                    >
+                      Send Inquiry
+                    </button>
+                  </div>
+                </form>
+
+                {farmerInquiries.length > 0 && (
+                  <div className="mt-4 pt-3 border-t border-forest/10 space-y-2">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-charcoal/60">Recent Sent Inquiries (Saved)</p>
+                    {farmerInquiries.slice(0, 3).map((inq) => (
+                      <div key={inq.id} className="text-xs bg-cream rounded-xl p-2.5 border border-forest/10">
+                        <span className="font-bold text-forest">{inq.senderName}</span>{' '}
+                        <span className="text-charcoal/55">({inq.date}):</span>{' '}
+                        <span className="text-charcoal/80">{inq.message}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ============================================================
+       RENDER APP
+    ============================================================ */
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
+<!-- END OF FILE: index.html -->
