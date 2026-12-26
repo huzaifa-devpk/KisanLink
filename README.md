@@ -12,6 +12,7 @@
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-102B22?style=for-the-badge&logo=tailwindcss&logoColor=C5F36A)](https://tailwindcss.com/)
 [![Gemini API](https://img.shields.io/badge/Google%20Gemini-Interactions%20API-C5F36A?style=for-the-badge&logo=googlegemini&logoColor=102B22)](https://ai.google.dev/)
 [![Express](https://img.shields.io/badge/Express-Server%20Proxy-18231E?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-176B45?style=for-the-badge)](./LICENSE)
 
 **Demo Prototype** · **Currency: PKR** · **Bilingual: English & اردو (RTL)** · **Persistent Browser Storage**
 
@@ -35,6 +36,7 @@
 - [Future Improvements](#future-improvements)
 - [Buildathon Information](#buildathon-information)
 - [Acknowledgements](#acknowledgements)
+- [License](#license)
 
 ---
 
@@ -195,23 +197,29 @@ KisanLink integrates **Google Gemini** using the official `@google/genai` SDK vi
 
 ## Screenshots
 
-> Add your screenshots to a `docs/screenshots/` folder and replace the placeholders below before your final submission.
+No screenshot image files are currently committed to this repository, so broken image references have been replaced with clean placeholders below.
 
-| Landing Page & Platform Snapshot | Crop Marketplace & Filters |
-| --- | --- |
-| ![Landing Page Placeholder](docs/screenshots/landing-page.png) | ![Marketplace Placeholder](docs/screenshots/marketplace.png) |
+| View | Planned File Path | Status | What to Capture |
+| --- | --- | --- | --- |
+| **Landing Page & Platform Snapshot** | `docs/screenshots/landing-page.png` | _Placeholder — add screenshot_ | Hero section, navigation bar, CTAs, and animated platform counters |
+| **Crop Marketplace & Filters** | `docs/screenshots/marketplace.png` | _Placeholder — add screenshot_ | Search bar, city/category filters, sort dropdown, and crop cards |
+| **Farmer Operations Dashboard** | `docs/screenshots/farmer-dashboard.png` | _Placeholder — add screenshot_ | KPI cards, monthly sales chart, offer activity panel, and inventory table |
+| **List Your Crop & Live Preview** | `docs/screenshots/list-crop.png` | _Placeholder — add screenshot_ | Crop publishing form beside the live marketplace card preview |
+| **Buyer Portal & Offer Tracking** | `docs/screenshots/buyer-portal.png` | _Placeholder — add screenshot_ | Submitted offers with status badges, tabs, and offer actions |
+| **Price & Transport Calculator** | `docs/screenshots/calculator.png` | _Placeholder — add screenshot_ | Route presets, Maund/kg conversion, net margin, and SVG donut breakdown |
+| **AI Assistant (English)** | `docs/screenshots/ai-assistant-en.png` | _Placeholder — add screenshot_ | Responsible AI guardrails banner, quick prompts, and live reply |
+| **AI Assistant (اردو RTL)** | `docs/screenshots/ai-assistant-ur.png` | _Placeholder — add screenshot_ | Right-to-left Urdu prompt layout and response typography |
 
-| Farmer Operations Dashboard | List Your Crop & Live Preview |
-| --- | --- |
-| ![Farmer Dashboard Placeholder](docs/screenshots/farmer-dashboard.png) | ![List Crop Placeholder](docs/screenshots/list-crop.png) |
+### How to Add Real Screenshots
 
-| Buyer Portal & Offer Tracking | Price & Transport Calculator |
-| --- | --- |
-| ![Buyer Portal Placeholder](docs/screenshots/buyer-portal.png) | ![Calculator Placeholder](docs/screenshots/calculator.png) |
-
-| Bilingual AI Assistant (English) | Bilingual AI Assistant (اردو RTL) |
-| --- | --- |
-| ![AI Assistant English Placeholder](docs/screenshots/ai-assistant-en.png) | ![AI Assistant Urdu Placeholder](docs/screenshots/ai-assistant-ur.png) |
+1. Run the app locally with `npm run dev` (or open the live preview) and capture clean screenshots of each view.
+2. Save the PNG files inside a `docs/screenshots/` folder at the root of the repository using the filenames listed above.
+3. Replace the table rows with GitHub-relative Markdown image links, for example:
+   ```markdown
+   ![Landing Page](docs/screenshots/landing-page.png)
+   ![Crop Marketplace](docs/screenshots/marketplace.png)
+   ```
+4. Commit and push the `docs/screenshots/` folder along with the updated `README.md`.
 
 ---
 
@@ -281,6 +289,7 @@ KisanLink/
 ├── .env.example                        # Environment variable template (no real secrets)
 ├── .gitignore
 ├── index.html                          # HTML entry point, metadata & Google Fonts
+├── LICENSE                             # MIT License (Copyright © 2026 Huzaifa Bin Tariq)
 ├── metadata.json                       # App metadata & server-side Gemini capability flag
 ├── package.json                        # Scripts and dependencies
 ├── server.ts                           # Express server, Vite middleware & /api/ai-assistant route
@@ -337,3 +346,12 @@ KisanLink/
 - **Google Gemini (`@google/genai`)** for powering the responsible bilingual English/Urdu agriculture assistant.
 - **Google Fonts** (`Inter`, `Manrope`, and `Noto Sans Arabic`) for clean Latin and Urdu typography.
 - **Unsplash** for sample agricultural photography used in the demonstration listings (with built-in SVG fallback rendering).
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for the full text.
+
+Copyright © 2026 **Huzaifa Bin Tariq**.
+
