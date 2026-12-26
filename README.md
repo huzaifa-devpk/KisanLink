@@ -200,14 +200,15 @@ KisanLink integrates **Google Gemini** using the official `@google/genai` SDK vi
 Explore KisanLink's key interfaces:
 
 ### 1. Landing Page
-![KisanLink Landing Page](docs/screenshots/landing-page.png) <img width="952" height="409" alt="Dashboard 1" src="https://github.com/user-attachments/assets/4706807f-a361-406d-a976-0df02e3b434c" />
+<img width="952" height="409" alt="Dashboard 1" src="https://github.com/user-attachments/assets/4706807f-a361-406d-a976-0df02e3b434c" />
 
 
 ### 2. Crop Marketplace
-![KisanLink Marketplace](docs/screenshots/marketplace.png)
+<img width="948" height="414" alt="Marketplace" src="https://github.com/user-attachments/assets/5ad1d954-6617-4ce4-a437-21fab59fdc92" />
+
 
 ### 3. Farmer Dashboard
-![KisanLink Farmer Dashboard](docs/screenshots/farmer-dashboard.png)
+<img width="951" height="415" alt="Farmer Dashboard" src="https://github.com/user-attachments/assets/43f11fcc-1f73-4e5f-9053-eeeb1a76cc2f" />
 
 ---
 
