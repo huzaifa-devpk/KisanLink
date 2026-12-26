@@ -197,29 +197,17 @@ KisanLink integrates **Google Gemini** using the official `@google/genai` SDK vi
 
 ## Screenshots
 
-No screenshot image files are currently committed to this repository, so broken image references have been replaced with clean placeholders below.
+Explore KisanLink's key interfaces:
 
-| View | Planned File Path | Status | What to Capture |
-| --- | --- | --- | --- |
-| **Landing Page & Platform Snapshot** | `docs/screenshots/landing-page.png` | _Placeholder — add screenshot_ | Hero section, navigation bar, CTAs, and animated platform counters |
-| **Crop Marketplace & Filters** | `docs/screenshots/marketplace.png` | _Placeholder — add screenshot_ | Search bar, city/category filters, sort dropdown, and crop cards |
-| **Farmer Operations Dashboard** | `docs/screenshots/farmer-dashboard.png` | _Placeholder — add screenshot_ | KPI cards, monthly sales chart, offer activity panel, and inventory table |
-| **List Your Crop & Live Preview** | `docs/screenshots/list-crop.png` | _Placeholder — add screenshot_ | Crop publishing form beside the live marketplace card preview |
-| **Buyer Portal & Offer Tracking** | `docs/screenshots/buyer-portal.png` | _Placeholder — add screenshot_ | Submitted offers with status badges, tabs, and offer actions |
-| **Price & Transport Calculator** | `docs/screenshots/calculator.png` | _Placeholder — add screenshot_ | Route presets, Maund/kg conversion, net margin, and SVG donut breakdown |
-| **AI Assistant (English)** | `docs/screenshots/ai-assistant-en.png` | _Placeholder — add screenshot_ | Responsible AI guardrails banner, quick prompts, and live reply |
-| **AI Assistant (اردو RTL)** | `docs/screenshots/ai-assistant-ur.png` | _Placeholder — add screenshot_ | Right-to-left Urdu prompt layout and response typography |
+### 1. Landing Page
+![KisanLink Landing Page](docs/screenshots/landing-page.png) <img width="952" height="409" alt="Dashboard 1" src="https://github.com/user-attachments/assets/4706807f-a361-406d-a976-0df02e3b434c" />
 
-### How to Add Real Screenshots
 
-1. Run the app locally with `npm run dev` (or open the live preview) and capture clean screenshots of each view.
-2. Save the PNG files inside a `docs/screenshots/` folder at the root of the repository using the filenames listed above.
-3. Replace the table rows with GitHub-relative Markdown image links, for example:
-   ```markdown
-   ![Landing Page](docs/screenshots/landing-page.png)
-   ![Crop Marketplace](docs/screenshots/marketplace.png)
-   ```
-4. Commit and push the `docs/screenshots/` folder along with the updated `README.md`.
+### 2. Crop Marketplace
+![KisanLink Marketplace](docs/screenshots/marketplace.png)
+
+### 3. Farmer Dashboard
+![KisanLink Farmer Dashboard](docs/screenshots/farmer-dashboard.png)
 
 ---
 
